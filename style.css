@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
 
 /* ==========================================================================
    NOVABREEZE MÓVEIS — style.css (reescrito)
@@ -51,8 +50,8 @@
   --shadow-sm: 0 2px 10px rgba(60, 30, 20, 0.06);
   --shadow-md: 0 12px 32px rgba(60, 30, 20, 0.14);
 
-  --font-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-title: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Urbanist', sans-serif;
+  --font-title: var(--font-body);
 
   --header-offset: 8.5rem; /* altura aproximada do cabeçalho fixo */
 }
@@ -2316,7 +2315,6 @@ main section { padding:1rem; border-radius:14px; }
 @media (min-width:600px) {
   .login-layout { flex-direction:row; align-items:stretch; }
   .login-benefits, .login-card { flex:1; }
-  #produtos > div { display:grid; grid-template-columns:minmax(190px, .75fr) minmax(0,2fr); align-items:start; }
   #produtos aside { position:static; }
   #detalhe-produto > div:nth-of-type(1) { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); padding:1.4rem; }
 }
@@ -2349,3 +2347,117 @@ main section { padding:1rem; border-radius:14px; }
 
 /* Respeita o atributo hidden dos estados de login/cadastro/perfil. */
 [hidden] { display:none !important; }
+
+
+/* =====================================================================
+   Revisão 02 — logos transparentes, tipografia geométrica e catálogo
+   Mobile first: filtros empilhados, depois duas colunas e barra lateral.
+   ===================================================================== */
+:root { --bs-body-font-family: var(--font-body); }
+body { font-family: var(--font-body); }
+button, input, select, textarea { font-family: var(--font-body); }
+h1, h2, h3, h4, legend { font-family: var(--font-title); font-weight: 600; }
+/* Bootstrap aplica padding padrão às listas; não deve deslocar o menu/contato. */
+#topo nav ul, #contato ul { padding: 0; padding-inline-start: 0; margin-left: 0; }
+#topo nav ul { margin-bottom: 0; }
+#topo > div { flex-wrap: wrap; }
+#topo > div > a.logo-link { min-width: 0; flex: 0 1 auto; max-width: 75%; }
+.logo-site { width: clamp(175px, 25vw, 260px); max-height: 82px; height: auto; object-fit: contain; border-radius: 0; }
+#topo > div > button.menu-toggle {
+  display: flex; align-items: center; justify-content: center; flex: 0 0 44px;
+  width: 44px; height: 44px; min-width: 44px; padding: 0; line-height: 1;
+  letter-spacing: 0; margin: 0 0 0 auto; box-sizing: border-box;
+}
+/* Ícone desenhado em CSS: centrado mesmo sem carregar Bootstrap Icons. */
+.menu-icon { display: block; position: relative; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
+.menu-icon::before, .menu-icon::after { content: ''; position: absolute; left: 0; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
+.menu-icon::before { top: -7px; } .menu-icon::after { top: 7px; }
+.menu-toggle[aria-expanded="true"] .menu-icon { background: transparent; }
+.menu-toggle[aria-expanded="true"] .menu-icon::before { top: 0; transform: rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-icon::after { top: 0; transform: rotate(-45deg); }
+#topo form { flex: 1 0 100%; max-width: 100%; margin: 0; min-width: 0; }
+#topo form button { flex: none; padding-inline: .8rem; }
+#topo nav { display: none; order: 4; margin: 0; min-width: 0; }
+#topo nav.is-open { display: block; max-height: 55dvh; overflow-y: auto; }
+#topo nav ul { flex-direction: column; align-items: stretch; gap: 0; overflow: visible; white-space: normal; }
+#topo nav li:nth-last-child(-n + 2) { order: 0; margin-left: 0; }
+/* Identidade visual: versões horizontais no cabeçalho e rodapé, vertical no Sobre. */
+#sobre > div:nth-child(1) figure { width: min(100%, 250px); height: auto; aspect-ratio: 1; border: 0; border-radius: 0; background: transparent; margin: -1rem auto 0; }
+#sobre > div:nth-child(1) figure img { width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
+#rodape .footer-brand { display: block; max-width: 100%; padding: .35rem .75rem; background: #faf8f1; border-radius: 10px; }
+#rodape .footer-logo { width: min(240px, 70vw); height: auto; border-radius: 0; }
+/* Imagens indisponíveis: elemento de interface, sem depender de arquivo externo. */
+figure:has(.foto-indisponivel), figure.foto-ilustrativa { position: relative; }
+.foto-indisponivel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; width: 100%; height: 100%; min-height: 64px; padding: .4rem; text-align: center; color: #555b3f; background: #f0efe8; font-size: .75rem; line-height: 1.3; overflow-wrap: anywhere; }
+.foto-indisponivel svg { flex: none; max-width: 100%; }
+.foto-ilustrativa figcaption { position: absolute; right: .4rem; bottom: .4rem; padding: .2rem .45rem; color: #333; background: #fff; font-size: .7rem; border-radius: 4px; }
+#produtos > .catalogo-layout { display: flex; flex-direction: column; align-items: stretch; gap: 1.25rem; }
+#produtos .catalogo-filtros, #produtos .catalogo-listagem { min-width: 0; width: 100%; max-width: 100%; }
+#produtos .catalogo-filtros { position: static; padding: clamp(.8rem, 2vw, 1.3rem); }
+#produtos .catalogo-filtros form { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+#produtos .catalogo-filtros fieldset { display: flex; flex-direction: column; gap: .2rem; min-width: 0; width: 100%; max-width: 100%; margin: 0; padding: 0; }
+#produtos .catalogo-filtros legend { float: none; width: 100%; max-width: 100%; font-size: 1rem; white-space: normal; overflow-wrap: anywhere; margin-bottom: .35rem; }
+#produtos .catalogo-filtros fieldset > div { display: flex; align-items: flex-start; gap: .55rem; min-width: 0; }
+#produtos .catalogo-filtros input[type="checkbox"] { flex: 0 0 1.1rem; margin-top: .2rem; }
+#produtos .catalogo-filtros label { flex: 1 1 auto; min-width: 0; white-space: normal; overflow-wrap: anywhere; line-height: 1.45; }
+#produtos .catalogo-filtros input[type="range"] { display: block; min-width: 0; width: 100%; max-width: 100%; padding: 0; }
+#produtos .catalogo-filtros button { width: 100%; min-width: 0; white-space: normal; padding-inline: .7rem; }
+#produtos .catalogo-listagem > .catalogo-ordenacao { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: .5rem; min-width: 0; }
+#produtos .catalogo-ordenacao label { flex: 0 0 100%; }
+#produtos .catalogo-ordenacao select { flex: 1 1 100%; width: 100%; min-width: 0; max-width: 100%; }
+#produtos .catalogo-listagem > .catalogo-grade { display: flex; flex-wrap: wrap; gap: 1rem; min-width: 0; }
+#produtos .catalogo-grade article { flex: 0 0 100%; min-width: 0; max-width: 100%; }
+#produtos .catalogo-grade article > h3, #produtos .catalogo-grade article > a { overflow-wrap: anywhere; white-space: normal; }
+#produtos .catalogo-grade article figure img { object-fit: contain; padding: .5rem; }
+#contato > div:nth-child(2) > div { flex: 1 1 0; min-width: 0; width: 100%; }
+#contato li { min-width: 0; }
+#contato li p { min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 540px) {
+  #produtos .catalogo-grade article { flex-basis: calc((100% - 1rem) / 2); }
+  #produtos .catalogo-ordenacao label { flex: 0 1 auto; }
+  #produtos .catalogo-ordenacao select { flex: 0 1 13rem; width: 13rem; }
+}
+@media (min-width: 700px) {
+  #produtos .catalogo-filtros form { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+  #produtos .catalogo-filtros fieldset { flex: 1 1 12rem; width: auto; }
+  #produtos .catalogo-filtros button { flex: 1 0 100%; }
+}
+@media (min-width: 992px) {
+  #topo > div > button.menu-toggle { display: none; }
+  #topo form { flex: 1 1 280px; max-width: 480px; margin-left: auto; }
+  #topo nav, #topo nav.is-open { display: block; max-height: none; overflow: visible; }
+  #topo nav ul { flex-direction: row; align-items: center; gap: .25rem 1rem; }
+  #topo nav li:nth-last-child(2) { margin-left: auto; }
+  #produtos > .catalogo-layout { flex-direction: row; align-items: flex-start; }
+  #produtos .catalogo-filtros { flex: 0 0 245px; width: 245px; }
+  #produtos .catalogo-listagem { flex: 1 1 0; width: auto; }
+  #produtos .catalogo-filtros form { flex-direction: column; }
+  #produtos .catalogo-filtros fieldset { flex: 0 1 auto; width: 100%; }
+  #produtos .catalogo-filtros button { flex: 0 1 auto; }
+}
+@media (min-width: 1200px) {
+  #produtos .catalogo-grade article { flex-basis: calc((100% - 2rem) / 3); }
+}
+/* A listagem é um contêiner vertical; somente a grade contém colunas. */
+#produtos > .catalogo-layout > .catalogo-listagem {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+}
+#produtos .catalogo-listagem > .catalogo-grade { width: 100%; }
+#produtos .catalogo-grade article { flex-shrink: 0; }
+#topo > div > button.menu-toggle:hover, #topo > div > button.menu-toggle:focus-visible { transform: none; }
+
+/* Revisão 03 — fonte única, fotografias ilustrativas e redes sociais. */
+:root { --bs-body-font-family: var(--font-body); }
+button, input, select, textarea, .btn { font-family: var(--font-body); }
+figure.foto-banco { position: relative; }
+.foto-banco-selo { position: absolute; z-index: 1; top: .4rem; right: .4rem; max-width: calc(100% - .8rem); padding: .2rem .4rem; border-radius: 4px; background: rgba(255,255,255,.95); color: #293225; font-size: .68rem; line-height: 1.2; pointer-events: none; }
+.foto-externa { display: block; width: 100%; object-fit: cover; }
+.foto-externa-falha { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.4rem; width:100%; height:100%; min-height:4rem; padding:.5rem; background:#f1efe8; color:#343d2d; text-align:center; overflow-wrap:anywhere; font-size:.8rem; }
+.foto-externa-falha a { color:inherit; text-decoration:underline; }
+#rodape .footer-social { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.75rem !important; }
+#rodape .footer-social a { display:inline-flex; width:44px; height:44px; flex:0 0 44px; align-items:center; justify-content:center; padding:0; color:#fff; background:transparent; border:1px solid rgba(255,255,255,.7); border-radius:50%; font-size:1.2rem; line-height:1; text-decoration:none; transition:background-color .2s,color .2s; }
+#rodape .footer-social a:hover, #rodape .footer-social a:focus-visible { background:#fff; color:var(--primary-dark); border-color:#fff; }
+#rodape .footer-social a:focus-visible { outline:2px solid white; outline-offset:3px; }

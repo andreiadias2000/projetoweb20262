@@ -1,5 +1,25 @@
 /* NovaBreeze — interações demonstrativas do front-end */
 document.addEventListener("DOMContentLoaded", () => {
+  // Fotos externas: se o servidor falhar, preserva a caixa e oferece a fonte.
+  document.querySelectorAll("img[data-photo-source]").forEach(img => {
+    const showFallback = () => {
+      if (!img.isConnected) return;
+      const fallback = document.createElement("div");
+      fallback.className = "foto-externa-falha";
+      const label = document.createElement("span");
+      label.textContent = img.alt;
+      const link = document.createElement("a");
+      link.href = img.dataset.photoSource;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Ver foto no Pexels";
+      fallback.append(label, link);
+      img.replaceWith(fallback);
+    };
+    img.addEventListener("error", showFallback, { once: true });
+    if (img.complete && img.naturalWidth === 0) showFallback();
+  });
+
   // Menu mobile
   const menuButton = document.querySelector(".menu-toggle");
   const nav = document.querySelector("#topo nav");
@@ -8,13 +28,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const open = nav.classList.toggle("is-open");
       menuButton.setAttribute("aria-expanded", String(open));
       menuButton.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
-      menuButton.innerHTML = open ? '<i class="bi bi-x-lg"></i>' : '<i class="bi bi-list"></i>';
+
     });
     nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
       nav.classList.remove("is-open");
       menuButton.setAttribute("aria-expanded", "false");
       menuButton.setAttribute("aria-label", "Abrir menu");
-      menuButton.innerHTML = '<i class="bi bi-list"></i>';
+
     }));
   }
 
@@ -98,18 +118,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Imagens que ainda usam nomes ilustrativos do wireframe recebem fotos locais.
-  const fallbacks = [
-    "imagens/poltrona-1-20.png.webp",
-    "imagens/Cadeira-1-11.png.webp",
-    "imagens/mobiliario_area_exerna_hidrotec-4.webp",
-    "imagens/Sofa-1-1.png.webp"
-  ];
-  document.querySelectorAll("img").forEach((img, index) => {
-    img.addEventListener("error", () => {
-      if (img.dataset.fallbackApplied) return;
-      img.dataset.fallbackApplied = "true";
-      img.src = fallbacks[index % fallbacks.length];
+  // Atualiza a faixa de preço exibida sem prometer filtragem de backend.
+  const priceRange = document.querySelector("#faixa-preco");
+  if (priceRange) {
+    const priceLabel = document.querySelector('label[for="faixa-preco"]');
+    const money = new Intl.NumberFormat("pt-BR", {style:"currency",currency:"BRL"});
+    priceRange.addEventListener("input", () => {
+      priceLabel.textContent = `Até ${money.format(Number(priceRange.value))}`;
     });
-  });
+  }
 });

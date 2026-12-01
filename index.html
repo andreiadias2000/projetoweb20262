@@ -7,6 +7,9 @@
     <!-- Bootstrap 5 + Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <title>NOVABREEZE MÓVEIS | Design, Conforto e Qualidade</title>
 </head>
@@ -19,12 +22,12 @@
         <div>
             <!-- Logo oficial NovaBreeze -->
             <a class="logo-link" href="#inicio" aria-label="NovaBreeze Móveis - Início">
-                <img src="imagens/logo-novabreeze.png" alt="NovaBreeze Móveis" class="logo-site">
+                <img src="imagens/logo-novabreeze-horizontal.webp" alt="NovaBreeze Móveis" class="logo-site">
             </a>
 
             <!-- Botão para Menu Responsivo (Mobile) -->
-            <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
-                <i class="bi bi-list"></i>
+            <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+                <span class="menu-icon" aria-hidden="true"></span>
             </button>
 
             <!-- Barra de Busca (Wireframes de Produtos, Detalhes e Carrinho) -->
@@ -35,7 +38,7 @@
             </form>
 
             <!-- Navegação Principal -->
-            <nav aria-label="Menu Principal">
+            <nav id="menu-principal" aria-label="Menu Principal">
                 <ul>
                     <li><a href="#inicio">Início</a></li>
                     <li><a href="#categorias">Categorias</a></li>
@@ -76,29 +79,31 @@
                 <div>
                     <article>
                         <figure>
-                            <img src="cat-moveis.jpg" alt="Categoria Móveis">
+                            <img src="imagens/mobiliario_area_exerna_hidrotec-2.webp" alt="Categoria Móveis">
                         </figure>
                         <h3><a href="#produtos">Móveis</a></h3>
                     </article>
 
                     <article>
                         <figure>
-                            <img src="cat-cadeiras.jpg" alt="Categoria Cadeiras e Poltronas">
+                            <img src="imagens/Cadeira-1-9.png.webp" alt="Categoria Cadeiras e Poltronas">
                         </figure>
                         <h3><a href="#produtos">Cadeiras</a></h3>
                     </article>
 
                     <article>
-                        <figure>
-                            <img src="cat-iluminacao.jpg" alt="Categoria Iluminação">
-                        </figure>
+                        <figure class="foto-banco">
+                        <img class="foto-externa" src="https://images.pexels.com/photos/38986382/pexels-photo-38986382.jpeg?cs=srgb&amp;dl=pexels-pu-ca-adryan-163345030-38986382.jpg&amp;fm=jpg" alt="Luminária de mesa em madeira (foto ilustrativa)" loading="lazy" decoding="async" data-photo-source="https://www.pexels.com/photo/modern-wooden-desk-lamp-with-minimalist-design-38986382/">
+                        <span class="foto-banco-selo" aria-hidden="true">Foto ilustrativa</span>
+                    </figure>
                         <h3><a href="#produtos">Iluminação</a></h3>
                     </article>
 
                     <article>
-                        <figure>
-                            <img src="cat-acessorios.jpg" alt="Categoria Acessórios">
-                        </figure>
+                        <figure class="foto-banco">
+                        <img class="foto-externa" src="https://images.pexels.com/photos/7670689/pexels-photo-7670689.jpeg?cs=srgb&amp;dl=pexels-alleksana-7670689.jpg&amp;fm=jpg" alt="Vaso e velas decorativas (foto ilustrativa)" loading="lazy" decoding="async" data-photo-source="https://www.pexels.com/photo/decorative-vase-and-accessories-7670689/">
+                        <span class="foto-banco-selo" aria-hidden="true">Foto ilustrativa</span>
+                    </figure>
                         <h3><a href="#produtos">Acessórios</a></h3>
                     </article>
                 </div>
@@ -110,7 +115,7 @@
                 <div>
                     <article>
                         <figure>
-                            <img src="imagens/poltrona-1-20.png.webp" alt="Produto 1 - Poltrona Lido">
+                            <img src="imagens/poltrona-1-20.png.webp" alt="Mesa de Escritório - Poltrona Lido">
                         </figure>
                         <h3>Poltrona Lido - Coleção Erba</h3>
                         <p>R$ 2.899,90</p>
@@ -119,7 +124,7 @@
 
                     <article>
                         <figure>
-                            <img src="imagens/Cadeira-1-11.png.webp" alt="Produto 2 - Chaise Bari">
+                            <img src="imagens/Cadeira-1-11.png.webp" alt="Luminária LED - Chaise Bari">
                         </figure>
                         <h3>Chaise Bari em Tela Sling</h3>
                         <p>R$ 3.450,00</p>
@@ -173,10 +178,10 @@
         <section id="produtos">
             <h2>Todos os produtos</h2>
 
-            <div>
+            <div class="catalogo-layout">
                 <!-- BARRA LATERAL DE FILTROS -->
-                <aside aria-label="Filtros de Produtos">
-                    <h3>Filtros</h3>
+                <aside class="catalogo-filtros" aria-label="Filtros de Produtos">
+                    <h3><i class="bi bi-sliders" aria-hidden="true"></i> Filtros</h3>
                     <form action="#produtos" method="get">
                         <fieldset>
                             <legend>Categoria</legend>
@@ -213,8 +218,8 @@
                         <!-- Faixa de preço -->
                         <fieldset>
                             <legend>Faixa de preço</legend>
-                            <label for="faixa-preco">R$ 0 — R$ 1000</label>
-                            <input type="range" id="faixa-preco" name="preco_max" min="0" max="5000" step="100" value="1000">
+                            <label for="faixa-preco">Até R$ 5.000,00</label>
+                            <input type="range" id="faixa-preco" name="preco_max" min="0" max="5000" step="100" value="5000">
                         </fieldset>
 
                         <button type="submit">Aplicar Filtros</button>
@@ -222,8 +227,8 @@
                 </aside>
 
                 <!-- LISTAGEM E ORDENAÇÃO -->
-                <div>
-                    <div>
+                <div class="catalogo-listagem">
+                    <div class="catalogo-ordenacao">
                         <label for="ordenar-catalogo">Ordenar por:</label>
                         <select id="ordenar-catalogo" name="ordenar">
                             <option value="relevancia">Relevância</option>
@@ -233,28 +238,28 @@
                     </div>
 
                     <!-- Grade de 4 Produtos conforme o Wireframe -->
-                    <div>
+                    <div class="catalogo-grade">
                         <article>
-                            <figure>
-                                <img src="prod-poltrona-buzios.jpg" alt="Produto 1 - Poltrona Búzios">
+                            <figure class="foto-ilustrativa">
+                                <img src="imagens/poltrona-1-1.png.webp" alt="Foto ilustrativa: Mesa de Escritório - Poltrona Búzios"><figcaption>Foto ilustrativa</figcaption>
                             </figure>
-                            <h3>Produto 1 - Poltrona Búzios Giratória</h3>
+                            <h3>Mesa de Escritório - Poltrona Búzios Giratória</h3>
                             <p>R$ 2.690,00</p>
                             <a href="#detalhe-produto">Ver detalhes</a>
                         </article>
 
                         <article>
-                            <figure>
-                                <img src="prod-espreguicadeira-linea.jpg" alt="Produto 2 - Espreguiçadeira Linea">
+                            <figure class="foto-ilustrativa">
+                                <img src="imagens/mobiliario_area_exerna_hidrotec-7.webp" alt="Foto ilustrativa: Luminária LED - Espreguiçadeira Linea"><figcaption>Foto ilustrativa</figcaption>
                             </figure>
-                            <h3>Produto 2 - Espreguiçadeira Linea</h3>
+                            <h3>Luminária LED - Espreguiçadeira Linea</h3>
                             <p>R$ 3.190,00</p>
                             <a href="#detalhe-produto">Ver detalhes</a>
                         </article>
 
                         <article>
-                            <figure>
-                                <img src="prod-poltrona-luna.jpg" alt="Produto 3 - Poltrona Luna">
+                            <figure class="foto-ilustrativa">
+                                <img src="imagens/poltrona-1-12.png.webp" alt="Foto ilustrativa: Produto 3 - Poltrona Luna"><figcaption>Foto ilustrativa</figcaption>
                             </figure>
                             <h3>Produto 3 - Poltrona Luna Erba</h3>
                             <p>R$ 2.350,00</p>
@@ -262,8 +267,8 @@
                         </article>
 
                         <article>
-                            <figure>
-                                <img src="prod-sofa-arrastao.jpg" alt="Produto 4 - Sofá Outdoor Arrastão">
+                            <figure class="foto-ilustrativa">
+                                <img src="imagens/Sofa-1-14.png.webp" alt="Foto ilustrativa: Produto 4 - Sofá Outdoor Arrastão"><figcaption>Foto ilustrativa</figcaption>
                             </figure>
                             <h3>Produto 4 - Sofá Outdoor Arrastão</h3>
                             <p>R$ 4.890,00</p>
@@ -401,22 +406,23 @@
              ================================================================= -->
         <section id="galeria">
             <h2>Galeria de Ambientes NOVABREEZE MÓVEIS</h2>
-            <p>Inspire-se com projetos corporativos, áreas de piscina, jardins e condomínios mobiliados pela NOVABREEZE.</p>
+            <p>Inspire-se com ambientes corporativos, áreas de piscina, jardins e condomínios. As fotos são referências ilustrativas de decoração.</p>
             <div>
                 <figure>
-                    <img src="ambiente-NOVABREEZE-1.jpg" alt="Lounge externo com móveis NOVABREEZE">
+                    <img src="imagens/mobiliario_area_exerna_hidrotec-4.webp" alt="Lounge externo com móveis NOVABREEZE">
                     <figcaption>Lounge de Piscina e Área Externa</figcaption>
                 </figure>
                 <figure>
-                    <img src="ambiente-NOVABREEZE-2.jpg" alt="Varanda gourmet com mesas e cadeiras NOVABREEZE">
+                    <img src="imagens/mobiliario_area_exerna_hidrotec-2.webp" alt="Varanda gourmet com mesas e cadeiras NOVABREEZE">
                     <figcaption>Varanda Gourmet Residencial</figcaption>
                 </figure>
-                <figure>
-                    <img src="ambiente-NOVABREEZE-3.jpg" alt="Ambiente corporativo e recepção NOVABREEZE">
+                <figure class="foto-banco">
+                        <img class="foto-externa" src="https://images.pexels.com/photos/29394580/pexels-photo-29394580.jpeg?cs=srgb&amp;dl=pexels-urfriendlyphotog-29394580.jpg&amp;fm=jpg" alt="Recepção com sofá e mesa de centro (foto ilustrativa)" loading="lazy" decoding="async" data-photo-source="https://www.pexels.com/photo/modern-lobby-with-brown-leather-sofa-and-decor-29394580/">
+                        <span class="foto-banco-selo" aria-hidden="true">Foto ilustrativa</span>
                     <figcaption>Espaço Corporativo &amp; Convivência</figcaption>
                 </figure>
                 <figure>
-                    <img src="ambiente-NOVABREEZE-4.jpg" alt="Condomínio mobiliado com chaises e ombrelones">
+                    <img src="imagens/mobiliario_area_exerna_hidrotec-7.webp" alt="Condomínio mobiliado com chaises e ombrelones">
                     <figcaption>Deck de Condomínio e Resort</figcaption>
                 </figure>
             </div>
@@ -431,7 +437,7 @@
             <!-- Banner Topo Sobre -->
             <div>
                 <figure>
-                    <img src="logo-NOVABREEZE-icone.jpg" alt="Logotipo NOVABREEZE Móveis">
+                    <img src="imagens/logo-novabreeze-vertical.webp" alt="Logotipo NOVABREEZE Móveis">
                 </figure>
                 <h2>SOBRE A NOVABREEZE MÓVEIS</h2>
                 <p>Transformando ambientes em espaços de produtividade, lazer e bem-estar.</p>
@@ -446,7 +452,7 @@
                     <p>Nosso compromisso é unir conforto, qualidade e design.</p>
                 </div>
                 <figure>
-                    <img src="ambiente-NOVABREEZE-sobre.jpg" alt="Imagem de ambiente decorado NOVABREEZE Móveis">
+                    <img src="imagens/mobiliario_area_exerna_hidrotec-1.webp" alt="Imagem de ambiente decorado NOVABREEZE Móveis">
                     <figcaption>Imagem de ambiente NOVABREEZE Móveis</figcaption>
                 </figure>
             </div>
@@ -516,8 +522,8 @@
             <div>
                 <!-- Item 1 -->
                 <article>
-                    <figure>
-                        <img src="fav-cadeira.jpg" alt="Cadeira Ergonômica">
+                    <figure class="foto-ilustrativa">
+                        <img src="imagens/Cadeira-1-9.png.webp" alt="Foto ilustrativa: Cadeira Ergonômica"><figcaption>Foto ilustrativa</figcaption>
                     </figure>
                     <div>
                         <h3>Cadeira Ergonômica</h3>
@@ -530,8 +536,9 @@
 
                 <!-- Item 2 -->
                 <article>
-                    <figure>
-                        <img src="fav-mesa.jpg" alt="Mesa de Escritório / Varanda">
+                    <figure class="foto-banco">
+                        <img class="foto-externa" src="https://images.pexels.com/photos/28668434/pexels-photo-28668434.jpeg?cs=srgb&amp;dl=pexels-leticiacurveloph-28668434.jpg&amp;fm=jpg" alt="Mesa de escritório em madeira (foto ilustrativa)" loading="lazy" decoding="async" data-photo-source="https://www.pexels.com/photo/cozy-minimalist-home-office-with-wooden-desk-28668434/">
+                        <span class="foto-banco-selo" aria-hidden="true">Foto ilustrativa</span>
                     </figure>
                     <div>
                         <h3>Mesa de Escritório</h3>
@@ -544,8 +551,9 @@
 
                 <!-- Item 3 -->
                 <article>
-                    <figure>
-                        <img src="fav-luminaria.jpg" alt="Luminária LED">
+                    <figure class="foto-banco">
+                        <img class="foto-externa" src="https://images.pexels.com/photos/11784437/pexels-photo-11784437.jpeg?cs=srgb&amp;dl=pexels-oscar-sanchez197-11784437.jpg&amp;fm=jpg" alt="Luminária LED de mesa acesa (foto ilustrativa)" loading="lazy" decoding="async" data-photo-source="https://www.pexels.com/photo/office-space-with-laptop-on-the-desk-11784437/">
+                        <span class="foto-banco-selo" aria-hidden="true">Foto ilustrativa</span>
                     </figure>
                     <div>
                         <h3>Luminária LED</h3>
@@ -558,8 +566,9 @@
 
                 <!-- Item 4 -->
                 <article>
-                    <figure>
-                        <img src="fav-apoio-pes.jpg" alt="Apoio para Pés">
+                    <figure class="foto-banco">
+                        <img class="foto-externa" src="https://images.pexels.com/photos/27495833/pexels-photo-27495833.jpeg?cs=srgb&amp;dl=pexels-lena-eggler-470435844-27495833.jpg&amp;fm=jpg" alt="Pufe estofado para apoio dos pés (foto ilustrativa)" loading="lazy" decoding="async" data-photo-source="https://www.pexels.com/photo/minimalist-boucle-seat-with-book-27495833/">
+                        <span class="foto-banco-selo" aria-hidden="true">Foto ilustrativa</span>
                     </figure>
                     <div>
                         <h3>Apoio para Pés</h3>
@@ -572,8 +581,9 @@
 
                 <!-- Item 5 -->
                 <article>
-                    <figure>
-                        <img src="fav-suporte.jpg" alt="Suporte para Monitor / Ombrelone">
+                    <figure class="foto-banco">
+                        <img class="foto-externa" src="https://images.pexels.com/photos/31726724/pexels-photo-31726724.jpeg?cs=srgb&amp;dl=pexels-alphaen-31726724.jpg&amp;fm=jpg" alt="Suporte elevado de madeira para monitor (foto ilustrativa)" loading="lazy" decoding="async" data-photo-source="https://www.pexels.com/photo/modern-workspace-with-keyboard-and-mouse-31726724/">
+                        <span class="foto-banco-selo" aria-hidden="true">Foto ilustrativa</span>
                     </figure>
                     <div>
                         <h3>Suporte para Monitor</h3>
@@ -586,8 +596,9 @@
 
                 <!-- Item 6 -->
                 <article>
-                    <figure>
-                        <img src="fav-kit.jpg" alt="Kit Teclado e Mouse / Acessórios">
+                    <figure class="foto-banco">
+                        <img class="foto-externa" src="https://images.pexels.com/photos/28228014/pexels-photo-28228014.jpeg?cs=srgb&amp;dl=pexels-mintworkspace-28228014.jpg&amp;fm=jpg" alt="Teclado e mouse sobre mesa (foto ilustrativa)" loading="lazy" decoding="async" data-photo-source="https://www.pexels.com/photo/a-desk-with-a-keyboard-and-mouse-on-it-28228014/">
+                        <span class="foto-banco-selo" aria-hidden="true">Foto ilustrativa</span>
                     </figure>
                     <div>
                         <h3>Kit Teclado e Mouse</h3>
@@ -611,11 +622,12 @@
             <!-- Lista de Produtos no Carrinho -->
             <div>
                 <article>
-                    <figure>
-                        <img src="cart-produto-1.jpg" alt="Produto 1">
+                    <figure class="foto-banco">
+                        <img class="foto-externa" src="https://images.pexels.com/photos/28668434/pexels-photo-28668434.jpeg?cs=srgb&amp;dl=pexels-leticiacurveloph-28668434.jpg&amp;fm=jpg" alt="Mesa de escritório em madeira (foto ilustrativa)" loading="lazy" decoding="async" data-photo-source="https://www.pexels.com/photo/cozy-minimalist-home-office-with-wooden-desk-28668434/">
+                        <span class="foto-banco-selo" aria-hidden="true">Foto ilustrativa</span>
                     </figure>
                     <div>
-                        <h3>Produto 1</h3>
+                        <h3>Mesa de Escritório</h3>
                         <p>R$ 299,90</p>
                         <div>
                             <span>Quantidade:</span>
@@ -625,16 +637,17 @@
                         </div>
                     </div>
                     <div>
-                        <button type="button" aria-label="Excluir Produto 1">🗑️</button>
+                        <button type="button" aria-label="Excluir Mesa de Escritório">🗑️</button>
                     </div>
                 </article>
 
                 <article>
-                    <figure>
-                        <img src="cart-produto-2.jpg" alt="Produto 2">
+                    <figure class="foto-banco">
+                        <img class="foto-externa" src="https://images.pexels.com/photos/11784437/pexels-photo-11784437.jpeg?cs=srgb&amp;dl=pexels-oscar-sanchez197-11784437.jpg&amp;fm=jpg" alt="Luminária LED de mesa acesa (foto ilustrativa)" loading="lazy" decoding="async" data-photo-source="https://www.pexels.com/photo/office-space-with-laptop-on-the-desk-11784437/">
+                        <span class="foto-banco-selo" aria-hidden="true">Foto ilustrativa</span>
                     </figure>
                     <div>
-                        <h3>Produto 2</h3>
+                        <h3>Luminária LED</h3>
                         <p>R$ 299,90</p>
                         <div>
                             <span>Quantidade:</span>
@@ -644,7 +657,7 @@
                         </div>
                     </div>
                     <div>
-                        <button type="button" aria-label="Excluir Produto 2">🗑️</button>
+                        <button type="button" aria-label="Excluir Luminária LED">🗑️</button>
                     </div>
                 </article>
             </div>
@@ -850,13 +863,18 @@
          ================================================================= -->
     <footer id="rodape">
         <div>
-            <h3><img src="imagens/logo-novabreeze.png" alt="NovaBreeze Móveis" class="footer-logo"></h3>
+            <a class="footer-brand" href="#inicio"><img src="imagens/logo-novabreeze-horizontal.webp" alt="NovaBreeze Móveis" class="footer-logo"></a>
             <p>
                 <a href="#inicio">NOVABREEZE MÓVEIS</a> |
                 <a href="#sobre">Institucional</a> |
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Redes sociais</a> |
                 <a href="#contato">Contato</a>
             </p>
+            <nav class="footer-social d-flex flex-wrap justify-content-center align-items-center gap-2 my-3" aria-label="Redes sociais">
+                <a class="btn btn-outline-light rounded-circle d-inline-flex align-items-center justify-content-center" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram em nova aba" title="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                <a class="btn btn-outline-light rounded-circle d-inline-flex align-items-center justify-content-center" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Facebook em nova aba" title="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                <a class="btn btn-outline-light rounded-circle d-inline-flex align-items-center justify-content-center" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir YouTube em nova aba" title="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+                <a class="btn btn-outline-light rounded-circle d-inline-flex align-items-center justify-content-center" href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir X em nova aba" title="X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+            </nav>
             <p><small>&copy; 2026 NOVABREEZE Móveis. Porto Alegre - RS. Todos os direitos reservados.</small></p>
         </div>
     </footer>
