@@ -522,10 +522,10 @@
                                 </legend>
                                 <label for="faixa-preco">
                                     Até
-                                    <output for="faixa-preco" id="price-output">
-                                        R$ 5.000,00
-                                    </output>
                                 </label>
+                                <output for="faixa-preco" id="price-output">
+                                    R$ 5.000,00
+                                </output>
                                 <input class="form-range" id="faixa-preco" max="5000" min="0" step="50" type="range" value="5000"/>
                             </fieldset>
                             <div class="d-grid gap-2">
@@ -1612,7 +1612,7 @@
             </small>
         </footer>
         <!-- Modal de detalhes individual e avaliações -->
-        <div aria-hidden="true" aria-labelledby="detail-title" class="modal fade" id="detalhe-produto" tabindex="-1">
+        <div aria-hidden="true" aria-labelledby="detail-title" class="modal fade" id="detalhe-produto" role="dialog" tabindex="-1">
             <div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-sm-down">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -1723,6 +1723,9 @@
                                     Nota
                                 </label>
                                 <select class="form-select" id="review-rating" required="">
+                                    <option value="" selected disabled>
+                                        Selecione uma nota
+                                    </option>
                                     <option value="5">
                                         ★★★★★ – 5/5
                                     </option>
@@ -1755,7 +1758,7 @@
             </div>
         </div>
         <!-- Lightbox Bootstrap Modal -->
-        <div aria-hidden="true" aria-labelledby="gallery-title" class="modal fade" id="gallery-modal" tabindex="-1">
+        <div aria-hidden="true" aria-labelledby="gallery-title" class="modal fade" id="gallery-modal" role="dialog" tabindex="-1">
             <div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down">
                 <div class="modal-content">
                     <div class="modal-header">
