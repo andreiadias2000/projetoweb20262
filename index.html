@@ -1,885 +1,1804 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="NOVABREEZE Móveis - Mobiliário de alto padrão com design, resistência e conforto para áreas externas, piscinas, ambientes profissionais e residenciais.">
-    <!-- Bootstrap 5 + Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <title>NOVABREEZE MÓVEIS | Design, Conforto e Qualidade</title>
-</head>
-<body>
-
-    <!-- =================================================================
-         CABEÇALHO E MENU DE NAVEGAÇÃO !!!
-         ================================================================= -->
-    <header id="topo">
-        <div>
-            <!-- Logo oficial NovaBreeze -->
-            <a class="logo-link" href="#inicio" aria-label="NovaBreeze Móveis - Início">
-                <img src="imagens/logo-novabreeze-horizontal.webp" alt="NovaBreeze Móveis" class="logo-site">
-            </a>
-
-            <!-- Botão para Menu Responsivo (Mobile) -->
-            <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
-                <span class="menu-icon" aria-hidden="true"></span>
-            </button>
-
-            <!-- Barra de Busca (Wireframes de Produtos, Detalhes e Carrinho) -->
-            <form action="#produtos" method="get" role="search">
-                <label for="input-busca">Buscar:</label>
-                <input type="search" id="input-busca" name="q" placeholder="Buscar móveis, cadeiras, chaises, poltronas...">
-                <button type="submit">Buscar</button>
-            </form>
-
-            <!-- Navegação Principal -->
-            <nav id="menu-principal" aria-label="Menu Principal">
-                <ul>
-                    <li><a href="#inicio">Início</a></li>
-                    <li><a href="#categorias">Categorias</a></li>
-                    <li><a href="#produtos">Produtos</a></li>
-                    <li><a href="#detalhe-produto">Lançamento</a></li>
-                    <li><a href="#galeria">Ambientes</a></li>
-                    <li><a href="#sobre">Sobre</a></li>
-                    <li><a href="#contato">Contato</a></li>
-                    <li><a href="#login" aria-label="Entrar ou criar conta"><i class="bi bi-person-circle"></i> Entrar</a></li>
-                    <li><a href="#favoritos" aria-label="Meus Favoritos"><i class="bi bi-heart"></i> Favoritos (6)</a></li>
-                    <li><a href="#carrinho" aria-label="Meu Carrinho"><i class="bi bi-bag"></i> Carrinho (2)</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <main>
-
-        <!-- =================================================================
-             1. PÁGINA INICIAL / HOME 
-             ================================================================= -->
-        <section id="inicio">
-            <!-- BANNER PRINCIPAL -->
-            <div id="banner-principal">
-                <article>
-                    <figure>
-                        <img src="imagens/piscinas_de_concreto_hidrotec-25.webp" alt="Banner promocional NOVABREEZE Móveis">
-                    </figure>
-                    <h2>NOVABREEZE MÓVEIS</h2>
-                    <p>Móveis com design, resistência e conforto para transformar ambientes internos e áreas externas.</p>
-                    <a href="#produtos"><button type="button">Conheça a Coleção</button></a>
-                </article>
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+        <meta content="NovaBreeze Móveis: mobiliário, decoração e ambientes. Protótipo acadêmico de e-commerce responsivo." name="description"/>
+        <title>
+            NovaBreeze Móveis | Design, conforto e qualidade
+        </title>
+        <link href="https://fonts.googleapis.com" rel="preconnect"/>
+        <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+        <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+        <link href="vendor/bootstrap.min.css" rel="stylesheet"/>
+        <link href="vendor/bootstrap-icons.css" rel="stylesheet"/>
+        <link href="css/style.css" rel="stylesheet"/>
+        <script defer="" src="vendor/bootstrap.bundle.min.js">
+        </script>
+        <script defer="" src="js/app.js">
+        </script>
+    </head>
+    <body>
+        <a class="skip-link visually-hidden-focusable" href="#conteudo">
+            Pular para o conteúdo
+        </a>
+        <header class="site-header" id="topo">
+            <div class="header-inner">
+                <a class="brand" href="#inicio">
+                    <img alt="NovaBreeze Móveis" decoding="async" height="323" loading="eager" src="imagens/logos/logo-novabreeze-horizontal.webp" width="1000"/>
+                </a>
+                <button aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir ou fechar menu" class="btn btn-outline-primary menu-toggle" data-bs-target="#menu-principal" data-bs-toggle="collapse" type="button">
+                    <i aria-hidden="true" class="bi bi-list">
+                    </i>
+                </button>
+                <form action="#produtos" class="search-form" id="search-form" role="search">
+                    <label class="visually-hidden" for="input-busca">
+                        Buscar produtos
+                    </label>
+                    <input class="form-control" id="input-busca" name="q" placeholder="Buscar móveis, cadeiras, poltronas..." type="search"/>
+                    <button class="btn btn-primary" type="submit">
+                        <i aria-hidden="true" class="bi bi-search">
+                        </i>
+                        <span>
+                            Buscar
+                        </span>
+                    </button>
+                </form>
+                <nav aria-label="Menu principal" class="collapse main-nav" id="menu-principal">
+                    <ul>
+                        <li>
+                            <a href="#inicio">
+                                Início
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#categorias">
+                                Categorias
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#produtos">
+                                Produtos
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#destaques">
+                                Destaques
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#galeria">
+                                Ambientes
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#sobre">
+                                Sobre
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#contato">
+                                Contato
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#login">
+                                <i aria-hidden="true" class="bi bi-person-circle">
+                                </i>
+                                Entrar
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#favoritos">
+                                <i aria-hidden="true" class="bi bi-heart">
+                                </i>
+                                Favoritos
+                                <span class="nav-count" id="count-favoritos">
+                                    0
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#carrinho">
+                                <i aria-hidden="true" class="bi bi-bag">
+                                </i>
+                                Carrinho
+                                <span class="nav-count" id="count-carrinho">
+                                    0
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
             </div>
-
-            <!-- CATEGORIAS -->
-            <section id="categorias">
-                <h2>Categorias</h2>
-                <div>
-                    <article>
+        </header>
+        <main class="site-main" id="conteudo">
+            <!-- 1. Início: carrossel Bootstrap -->
+            <section aria-labelledby="inicio-titulo" class="hero-section" id="inicio">
+                <div class="carousel slide" data-bs-interval="6500" id="banner-principal">
+                    <div class="carousel-indicators">
+                        <button aria-current="true" aria-label="Slide 1" class="active" data-bs-slide-to="0" data-bs-target="#banner-principal" type="button">
+                        </button>
+                        <button aria-label="Slide 2" data-bs-slide-to="1" data-bs-target="#banner-principal" type="button">
+                        </button>
+                        <button aria-label="Slide 3" data-bs-slide-to="2" data-bs-target="#banner-principal" type="button">
+                        </button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img alt="Design, conforto e qualidade" decoding="async" height="975" loading="eager" sizes="(min-width: 1280px) 1230px, 100vw" src="imagens/ambientes/piscinas_de_concreto_hidrotec-25.webp" srcset="imagens/ambientes/piscinas_de_concreto_hidrotec-25-640.webp 640w, imagens/ambientes/piscinas_de_concreto_hidrotec-25.webp 1600w" width="1600"/>
+                            <div class="banner-shade">
+                            </div>
+                            <div class="banner-copy">
+                                <h1 id="inicio-titulo">
+                                    NovaBreeze Móveis
+                                </h1>
+                                <p>
+                                    Design, conforto e qualidade para todos os ambientes.
+                                </p>
+                                <a class="btn btn-light" href="#produtos">
+                                    Conheça a coleção
+                                </a>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img alt="Transforme sua área externa" decoding="async" height="1068" loading="lazy" sizes="(min-width: 1280px) 1230px, 100vw" src="imagens/ambientes/mobiliario_area_exerna_hidrotec-4.webp" srcset="imagens/ambientes/mobiliario_area_exerna_hidrotec-4-640.webp 640w, imagens/ambientes/mobiliario_area_exerna_hidrotec-4.webp 1600w" width="1600"/>
+                            <div class="banner-shade">
+                            </div>
+                            <div class="banner-copy">
+                                <p class="banner-title">
+                                    Transforme sua área externa
+                                </p>
+                                <p>
+                                    Mobiliário para viver melhor.
+                                </p>
+                                <a class="btn btn-light" href="#produtos">
+                                    Conheça a coleção
+                                </a>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img alt="Inspire-se em novos ambientes" decoding="async" height="1068" loading="lazy" sizes="(min-width: 1280px) 1230px, 100vw" src="imagens/ambientes/mobiliario_area_exerna_hidrotec-7.webp" srcset="imagens/ambientes/mobiliario_area_exerna_hidrotec-7-640.webp 640w, imagens/ambientes/mobiliario_area_exerna_hidrotec-7.webp 1600w" width="1600"/>
+                            <div class="banner-shade">
+                            </div>
+                            <div class="banner-copy">
+                                <p class="banner-title">
+                                    Inspire-se em novos ambientes
+                                </p>
+                                <p>
+                                    Mobiliário para viver melhor.
+                                </p>
+                                <a class="btn btn-light" href="#produtos">
+                                    Conheça a coleção
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" data-bs-slide="prev" data-bs-target="#banner-principal" type="button">
+                        <span aria-hidden="true" class="carousel-control-prev-icon">
+                        </span>
+                        <span class="visually-hidden">
+                            Anterior
+                        </span>
+                    </button>
+                    <button class="carousel-control-next" data-bs-slide="next" data-bs-target="#banner-principal" type="button">
+                        <span aria-hidden="true" class="carousel-control-next-icon">
+                        </span>
+                        <span class="visually-hidden">
+                            Próximo
+                        </span>
+                    </button>
+                </div>
+                <button aria-pressed="false" class="btn btn-outline-primary carousel-play" id="carousel-play" type="button">
+                    <i aria-hidden="true" class="bi bi-play-fill">
+                    </i>
+                    Reproduzir carrossel
+                </button>
+            </section>
+            <!-- 2. Categorias -->
+            <section aria-labelledby="categorias-titulo" class="section-panel" id="categorias">
+                <h2 id="categorias-titulo">
+                    Categorias
+                </h2>
+                <div class="category-grid">
+                    <article class="category-card card">
                         <figure>
-                            <img src="imagens/mobiliario_area_exerna_hidrotec-2.webp" alt="Categoria Móveis">
+                            <img alt="Móveis (foto ilustrativa)" decoding="async" height="681" loading="lazy" sizes="(min-width: 992px) 300px, (min-width: 540px) 45vw, 95vw" src="imagens/ambientes/mobiliario_area_exerna_hidrotec-2.webp" srcset="imagens/ambientes/mobiliario_area_exerna_hidrotec-2-640.webp 640w, imagens/ambientes/mobiliario_area_exerna_hidrotec-2.webp 976w" width="976"/>
                         </figure>
-                        <h3><a href="#produtos">Móveis</a></h3>
+                        <h3>
+                            <a data-category-link="moveis" href="#produtos">
+                                Móveis
+                            </a>
+                        </h3>
                     </article>
-
-                    <article>
+                    <article class="category-card card">
                         <figure>
-                            <img src="imagens/Cadeira-1-9.png.webp" alt="Categoria Cadeiras e Poltronas">
+                            <img alt="Cadeiras (foto ilustrativa)" decoding="async" height="1200" loading="lazy" sizes="(min-width: 992px) 300px, (min-width: 540px) 45vw, 95vw" src="imagens/produtos/Cadeira-1-9.png.webp" srcset="imagens/produtos/Cadeira-1-9.png-640.webp 640w, imagens/produtos/Cadeira-1-9.png.webp 1600w" width="1600"/>
                         </figure>
-                        <h3><a href="#produtos">Cadeiras</a></h3>
+                        <h3>
+                            <a data-category-link="cadeiras" href="#produtos">
+                                Cadeiras
+                            </a>
+                        </h3>
                     </article>
-
-                    <article>
-                        <figure class="foto-banco">
-                        <img class="foto-externa" src="https://images.pexels.com/photos/38986382/pexels-photo-38986382.jpeg?cs=srgb&amp;dl=pexels-pu-ca-adryan-163345030-38986382.jpg&amp;fm=jpg" alt="Luminária de mesa em madeira (foto ilustrativa)" loading="lazy" decoding="async" data-photo-source="https://www.pexels.com/photo/modern-wooden-desk-lamp-with-minimalist-design-38986382/">
-                        <span class="foto-banco-selo" aria-hidden="true">Foto ilustrativa</span>
-                    </figure>
-                        <h3><a href="#produtos">Iluminação</a></h3>
+                    <article class="category-card card">
+                        <figure>
+                            <img alt="Iluminação (foto ilustrativa)" data-photo-source="https://www.pexels.com/photo/modern-wooden-desk-lamp-with-minimalist-design-38986382/" decoding="async" height="675" loading="lazy" src="https://images.pexels.com/photos/38986382/pexels-photo-38986382.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" width="900"/>
+                        </figure>
+                        <h3>
+                            <a data-category-link="iluminacao" href="#produtos">
+                                Iluminação
+                            </a>
+                        </h3>
                     </article>
-
-                    <article>
-                        <figure class="foto-banco">
-                        <img class="foto-externa" src="https://images.pexels.com/photos/7670689/pexels-photo-7670689.jpeg?cs=srgb&amp;dl=pexels-alleksana-7670689.jpg&amp;fm=jpg" alt="Vaso e velas decorativas (foto ilustrativa)" loading="lazy" decoding="async" data-photo-source="https://www.pexels.com/photo/decorative-vase-and-accessories-7670689/">
-                        <span class="foto-banco-selo" aria-hidden="true">Foto ilustrativa</span>
-                    </figure>
-                        <h3><a href="#produtos">Acessórios</a></h3>
+                    <article class="category-card card">
+                        <figure>
+                            <img alt="Acessórios (foto ilustrativa)" data-photo-source="https://www.pexels.com/photo/decorative-vase-and-accessories-7670689/" decoding="async" height="675" loading="lazy" src="https://images.pexels.com/photos/7670689/pexels-photo-7670689.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" width="900"/>
+                        </figure>
+                        <h3>
+                            <a data-category-link="acessorios" href="#produtos">
+                                Acessórios
+                            </a>
+                        </h3>
                     </article>
                 </div>
             </section>
-
-            <!-- PRODUTOS EM DESTAQUE (uns 6 Produtos como no wireframe) -->
-            <section id="destaques">
-                <h2>Produtos em destaque</h2>
-                <div>
-                    <article>
-                        <figure>
-                            <img src="imagens/poltrona-1-20.png.webp" alt="Mesa de Escritório - Poltrona Lido">
+            <section aria-labelledby="destaques-titulo" class="section-panel" id="destaques">
+                <h2 id="destaques-titulo">
+                    Produtos em destaque
+                </h2>
+                <div class="product-grid featured-grid">
+                    <article class="product-card card" data-category="cadeiras" data-material="corda" data-name="Poltrona Lido – Coleção Erba" data-price="289990" data-product="lido">
+                        <figure class="product-photo">
+                            <img alt="Poltrona Lido – Coleção Erba (foto ilustrativa)" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1200px) 350px, (min-width: 540px) 45vw, 95vw" src="imagens/produtos/poltrona-1-20.png.webp" srcset="imagens/produtos/poltrona-1-20.png-640.webp 640w, imagens/produtos/poltrona-1-20.png.webp 1600w" width="1600"/>
+                            <figcaption>
+                                Foto ilustrativa
+                            </figcaption>
                         </figure>
-                        <h3>Poltrona Lido - Coleção Erba</h3>
-                        <p>R$ 2.899,90</p>
-                        <a href="#detalhe-produto">Ver detalhes</a>
+                        <div class="card-body product-body">
+                            <h3>
+                                Poltrona Lido – Coleção Erba
+                            </h3>
+                            <p class="price">
+                                R$ 2.899,90
+                            </p>
+                            <p class="product-description">
+                                Poltrona para áreas externas, com desenho envolvente.
+                            </p>
+                            <div class="product-actions">
+                                <button class="btn btn-outline-primary" data-detail="lido" type="button">
+                                    Ver detalhes
+                                </button>
+                                <button aria-label="Favoritar Poltrona Lido – Coleção Erba" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="lido" type="button">
+                                    <i aria-hidden="true" class="bi bi-heart">
+                                    </i>
+                                </button>
+                                <button aria-label="Adicionar Poltrona Lido – Coleção Erba ao carrinho" class="btn btn-primary icon-button" data-add="lido" type="button">
+                                    <i aria-hidden="true" class="bi bi-bag-plus">
+                                    </i>
+                                </button>
+                            </div>
+                        </div>
                     </article>
-
-                    <article>
-                        <figure>
-                            <img src="imagens/Cadeira-1-11.png.webp" alt="Luminária LED - Chaise Bari">
+                    <article class="product-card card" data-category="cadeiras" data-material="corda" data-name="Chaise Bari em Tela Sling" data-price="345000" data-product="chaise">
+                        <figure class="product-photo">
+                            <img alt="Chaise Bari em Tela Sling (foto ilustrativa)" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1200px) 350px, (min-width: 540px) 45vw, 95vw" src="imagens/produtos/Cadeira-1-11.png.webp" srcset="imagens/produtos/Cadeira-1-11.png-640.webp 640w, imagens/produtos/Cadeira-1-11.png.webp 1600w" width="1600"/>
+                            <figcaption>
+                                Foto ilustrativa
+                            </figcaption>
                         </figure>
-                        <h3>Chaise Bari em Tela Sling</h3>
-                        <p>R$ 3.450,00</p>
-                        <a href="#detalhe-produto">Ver detalhes</a>
+                        <div class="card-body product-body">
+                            <h3>
+                                Chaise Bari em Tela Sling
+                            </h3>
+                            <p class="price">
+                                R$ 3.450,00
+                            </p>
+                            <p class="product-description">
+                                Chaise para momentos de descanso ao ar livre.
+                            </p>
+                            <div class="product-actions">
+                                <button class="btn btn-outline-primary" data-detail="chaise" type="button">
+                                    Ver detalhes
+                                </button>
+                                <button aria-label="Favoritar Chaise Bari em Tela Sling" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="chaise" type="button">
+                                    <i aria-hidden="true" class="bi bi-heart">
+                                    </i>
+                                </button>
+                                <button aria-label="Adicionar Chaise Bari em Tela Sling ao carrinho" class="btn btn-primary icon-button" data-add="chaise" type="button">
+                                    <i aria-hidden="true" class="bi bi-bag-plus">
+                                    </i>
+                                </button>
+                            </div>
+                        </div>
                     </article>
-
-                    <article>
-                        <figure>
-                            <img src="imagens/mobiliario_area_exerna_hidrotec-1.webp" alt="Produto 3 - Mesa de Centro Jurerê">
+                    <article class="product-card card" data-category="moveis" data-material="cumaru" data-name="Mesa de Centro Jurerê Cumaru" data-price="189000" data-product="jurere">
+                        <figure class="product-photo">
+                            <img alt="Mesa de Centro Jurerê Cumaru (foto ilustrativa)" decoding="async" height="681" loading="lazy" sizes="(min-width: 1200px) 350px, (min-width: 540px) 45vw, 95vw" src="imagens/ambientes/mobiliario_area_exerna_hidrotec-1.webp" srcset="imagens/ambientes/mobiliario_area_exerna_hidrotec-1-640.webp 640w, imagens/ambientes/mobiliario_area_exerna_hidrotec-1.webp 976w" width="976"/>
+                            <figcaption>
+                                Foto ilustrativa
+                            </figcaption>
                         </figure>
-                        <h3>Mesa de Centro Jurerê Cumaru</h3>
-                        <p>R$ 1.890,00</p>
-                        <a href="#detalhe-produto">Ver detalhes</a>
+                        <div class="card-body product-body">
+                            <h3>
+                                Mesa de Centro Jurerê Cumaru
+                            </h3>
+                            <p class="price">
+                                R$ 1.890,00
+                            </p>
+                            <p class="product-description">
+                                Mesa de centro para compor áreas de convivência.
+                            </p>
+                            <div class="product-actions">
+                                <button class="btn btn-outline-primary" data-detail="jurere" type="button">
+                                    Ver detalhes
+                                </button>
+                                <button aria-label="Favoritar Mesa de Centro Jurerê Cumaru" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="jurere" type="button">
+                                    <i aria-hidden="true" class="bi bi-heart">
+                                    </i>
+                                </button>
+                                <button aria-label="Adicionar Mesa de Centro Jurerê Cumaru ao carrinho" class="btn btn-primary icon-button" data-add="jurere" type="button">
+                                    <i aria-hidden="true" class="bi bi-bag-plus">
+                                    </i>
+                                </button>
+                            </div>
+                        </div>
                     </article>
-
-                    <article>
-                        <figure>
-                            <img src="imagens/poltrona-1-17.png.webp" alt="Produto 4 - Poltrona Capri">
+                    <article class="product-card card" data-category="cadeiras" data-material="corda" data-name="Poltrona Capri Corda Náutica" data-price="249990" data-product="capri">
+                        <figure class="product-photo">
+                            <img alt="Poltrona Capri Corda Náutica (foto ilustrativa)" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1200px) 350px, (min-width: 540px) 45vw, 95vw" src="imagens/produtos/poltrona-1-17.png.webp" srcset="imagens/produtos/poltrona-1-17.png-640.webp 640w, imagens/produtos/poltrona-1-17.png.webp 1600w" width="1600"/>
+                            <figcaption>
+                                Foto ilustrativa
+                            </figcaption>
                         </figure>
-                        <h3>Poltrona Capri Corda Náutica</h3>
-                        <p>R$ 2.499,90</p>
-                        <a href="#detalhe-produto">Ver detalhes</a>
+                        <div class="card-body product-body">
+                            <h3>
+                                Poltrona Capri Corda Náutica
+                            </h3>
+                            <p class="price">
+                                R$ 2.499,90
+                            </p>
+                            <p class="product-description">
+                                Poltrona de trama náutica para varandas.
+                            </p>
+                            <div class="product-actions">
+                                <button class="btn btn-outline-primary" data-detail="capri" type="button">
+                                    Ver detalhes
+                                </button>
+                                <button aria-label="Favoritar Poltrona Capri Corda Náutica" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="capri" type="button">
+                                    <i aria-hidden="true" class="bi bi-heart">
+                                    </i>
+                                </button>
+                                <button aria-label="Adicionar Poltrona Capri Corda Náutica ao carrinho" class="btn btn-primary icon-button" data-add="capri" type="button">
+                                    <i aria-hidden="true" class="bi bi-bag-plus">
+                                    </i>
+                                </button>
+                            </div>
+                        </div>
                     </article>
-
-                    <article>
-                        <figure>
-                            <img src="imagens/Cadeira-1-5.png.webp" alt="Produto 5 - Poltrona de Balanço Turim">
+                    <article class="product-card card" data-category="cadeiras" data-material="corda" data-name="Poltrona de Balanço Turim" data-price="419000" data-product="turim">
+                        <figure class="product-photo">
+                            <img alt="Poltrona de Balanço Turim (foto ilustrativa)" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1200px) 350px, (min-width: 540px) 45vw, 95vw" src="imagens/produtos/Cadeira-1-5.png.webp" srcset="imagens/produtos/Cadeira-1-5.png-640.webp 640w, imagens/produtos/Cadeira-1-5.png.webp 1600w" width="1600"/>
+                            <figcaption>
+                                Foto ilustrativa
+                            </figcaption>
                         </figure>
-                        <h3>Poltrona de Balanço Turim</h3>
-                        <p>R$ 4.190,00</p>
-                        <a href="#detalhe-produto">Ver detalhes</a>
+                        <div class="card-body product-body">
+                            <h3>
+                                Poltrona de Balanço Turim
+                            </h3>
+                            <p class="price">
+                                R$ 4.190,00
+                            </p>
+                            <p class="product-description">
+                                Assento de balanço para momentos de lazer.
+                            </p>
+                            <div class="product-actions">
+                                <button class="btn btn-outline-primary" data-detail="turim" type="button">
+                                    Ver detalhes
+                                </button>
+                                <button aria-label="Favoritar Poltrona de Balanço Turim" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="turim" type="button">
+                                    <i aria-hidden="true" class="bi bi-heart">
+                                    </i>
+                                </button>
+                                <button aria-label="Adicionar Poltrona de Balanço Turim ao carrinho" class="btn btn-primary icon-button" data-add="turim" type="button">
+                                    <i aria-hidden="true" class="bi bi-bag-plus">
+                                    </i>
+                                </button>
+                            </div>
+                        </div>
                     </article>
-
-                    <article>
-                        <figure>
-                            <img src="imagens/mobiliario_area_exerna_hidrotec-2.webp" alt="Produto 6 - Mesa Lateral Bari">
+                    <article class="product-card card" data-category="moveis" data-material="aluminio" data-name="Mesa Lateral Bari Alumínio" data-price="98000" data-product="bari">
+                        <figure class="product-photo">
+                            <img alt="Mesa Lateral Bari Alumínio (foto ilustrativa)" decoding="async" height="681" loading="lazy" sizes="(min-width: 1200px) 350px, (min-width: 540px) 45vw, 95vw" src="imagens/ambientes/mobiliario_area_exerna_hidrotec-2.webp" srcset="imagens/ambientes/mobiliario_area_exerna_hidrotec-2-640.webp 640w, imagens/ambientes/mobiliario_area_exerna_hidrotec-2.webp 976w" width="976"/>
+                            <figcaption>
+                                Foto ilustrativa
+                            </figcaption>
                         </figure>
-                        <h3>Mesa Lateral Bari Alumínio</h3>
-                        <p>R$ 980,00</p>
-                        <a href="#detalhe-produto">Ver detalhes</a>
+                        <div class="card-body product-body">
+                            <h3>
+                                Mesa Lateral Bari Alumínio
+                            </h3>
+                            <p class="price">
+                                R$ 980,00
+                            </p>
+                            <p class="product-description">
+                                Mesa lateral para apoiar objetos em ambientes externos.
+                            </p>
+                            <div class="product-actions">
+                                <button class="btn btn-outline-primary" data-detail="bari" type="button">
+                                    Ver detalhes
+                                </button>
+                                <button aria-label="Favoritar Mesa Lateral Bari Alumínio" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="bari" type="button">
+                                    <i aria-hidden="true" class="bi bi-heart">
+                                    </i>
+                                </button>
+                                <button aria-label="Adicionar Mesa Lateral Bari Alumínio ao carrinho" class="btn btn-primary icon-button" data-add="bari" type="button">
+                                    <i aria-hidden="true" class="bi bi-bag-plus">
+                                    </i>
+                                </button>
+                            </div>
+                        </div>
                     </article>
                 </div>
             </section>
-        </section>
-
-        <hr>
-
-        <!-- =================================================================
-             2. TODOS OS PRODUTOS + FILTROS 
-             ================================================================= -->
-        <section id="produtos">
-            <h2>Todos os produtos</h2>
-
-            <div class="catalogo-layout">
-                <!-- BARRA LATERAL DE FILTROS -->
-                <aside class="catalogo-filtros" aria-label="Filtros de Produtos">
-                    <h3><i class="bi bi-sliders" aria-hidden="true"></i> Filtros</h3>
-                    <form action="#produtos" method="get">
-                        <fieldset>
-                            <legend>Categoria</legend>
-                            <div>
-                                <input type="checkbox" id="filtro-moveis" name="categoria" value="moveis">
-                                <label for="filtro-moveis">Móveis</label>
+            <!-- 3. Catálogo e filtros -->
+            <section aria-labelledby="produtos-titulo" class="section-panel" id="produtos">
+                <h2 id="produtos-titulo">
+                    Todos os produtos
+                </h2>
+                <p class="section-description">
+                    Explore o catálogo e encontre a peça ideal para seu ambiente.
+                </p>
+                <div class="catalog-layout">
+                    <aside aria-labelledby="filtros-titulo" class="filters">
+                        <h3 id="filtros-titulo">
+                            <i aria-hidden="true" class="bi bi-sliders">
+                            </i>
+                            Filtros
+                        </h3>
+                        <form id="filter-form">
+                            <fieldset>
+                                <legend>
+                                    Categoria
+                                </legend>
+                                <div class="form-check">
+                                    <input class="form-check-input" id="cat-moveis" name="categoria" type="checkbox" value="moveis"/>
+                                    <label class="form-check-label" for="cat-moveis">
+                                        Móveis
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" id="cat-cadeiras" name="categoria" type="checkbox" value="cadeiras"/>
+                                    <label class="form-check-label" for="cat-cadeiras">
+                                        Cadeiras
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" id="cat-iluminacao" name="categoria" type="checkbox" value="iluminacao"/>
+                                    <label class="form-check-label" for="cat-iluminacao">
+                                        Iluminação
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" id="cat-acessorios" name="categoria" type="checkbox" value="acessorios"/>
+                                    <label class="form-check-label" for="cat-acessorios">
+                                        Acessórios
+                                    </label>
+                                </div>
+                            </fieldset>
+                            <fieldset>
+                                <legend>
+                                    Acabamento
+                                </legend>
+                                <div class="form-check">
+                                    <input class="form-check-input" id="mat-aluminio" name="material" type="checkbox" value="aluminio"/>
+                                    <label class="form-check-label" for="mat-aluminio">
+                                        Alumínio
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" id="mat-cumaru" name="material" type="checkbox" value="cumaru"/>
+                                    <label class="form-check-label" for="mat-cumaru">
+                                        Madeira Cumaru
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" id="mat-corda" name="material" type="checkbox" value="corda"/>
+                                    <label class="form-check-label" for="mat-corda">
+                                        Corda náutica / tela sling
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" id="mat-outros" name="material" type="checkbox" value="outros"/>
+                                    <label class="form-check-label" for="mat-outros">
+                                        Outros materiais
+                                    </label>
+                                </div>
+                            </fieldset>
+                            <fieldset>
+                                <legend>
+                                    Faixa de preço
+                                </legend>
+                                <label for="faixa-preco">
+                                    Até
+                                    <output for="faixa-preco" id="price-output">
+                                        R$ 5.000,00
+                                    </output>
+                                </label>
+                                <input class="form-range" id="faixa-preco" max="5000" min="0" step="50" type="range" value="5000"/>
+                            </fieldset>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-primary" type="submit">
+                                    Aplicar filtros
+                                </button>
+                                <button class="btn btn-outline-secondary" type="reset">
+                                    Limpar filtros
+                                </button>
                             </div>
+                        </form>
+                    </aside>
+                    <div class="catalog-list">
+                        <div class="catalog-toolbar">
+                            <p id="product-count" role="status">
+                                16 produtos
+                            </p>
                             <div>
-                                <input type="checkbox" id="filtro-cadeiras" name="categoria" value="cadeiras">
-                                <label for="filtro-cadeiras">Cadeiras</label>
+                                <label for="ordenar-catalogo">
+                                    Ordenar por
+                                </label>
+                                <select class="form-select" id="ordenar-catalogo">
+                                    <option value="relevancia">
+                                        Relevância
+                                    </option>
+                                    <option value="preco">
+                                        Menor preço
+                                    </option>
+                                    <option value="maior">
+                                        Maior preço
+                                    </option>
+                                    <option value="nome">
+                                        Nome (A–Z)
+                                    </option>
+                                </select>
                             </div>
-                            <div>
-                                <input type="checkbox" id="filtro-acessorios" name="categoria" value="acessorios">
-                                <label for="filtro-acessorios">Acessórios</label>
-                            </div>
-                        </fieldset>
-
-                        <fieldset>
-                            <legend>Acabamento (Linha Outdoor)</legend>
-                            <div>
-                                <input type="checkbox" id="mat-aluminio" name="material" value="aluminio">
-                                <label for="mat-aluminio">Alumínio</label>
-                            </div>
-                            <div>
-                                <input type="checkbox" id="mat-cumaru" name="material" value="cumaru">
-                                <label for="mat-cumaru">Madeira Cumaru</label>
-                            </div>
-                            <div>
-                                <input type="checkbox" id="mat-corda" name="material" value="corda">
-                                <label for="mat-corda">Corda Náutica / Tela Sling</label>
-                            </div>
-                        </fieldset>
-
-                        <!-- Faixa de preço -->
-                        <fieldset>
-                            <legend>Faixa de preço</legend>
-                            <label for="faixa-preco">Até R$ 5.000,00</label>
-                            <input type="range" id="faixa-preco" name="preco_max" min="0" max="5000" step="100" value="5000">
-                        </fieldset>
-
-                        <button type="submit">Aplicar Filtros</button>
-                    </form>
-                </aside>
-
-                <!-- LISTAGEM E ORDENAÇÃO -->
-                <div class="catalogo-listagem">
-                    <div class="catalogo-ordenacao">
-                        <label for="ordenar-catalogo">Ordenar por:</label>
-                        <select id="ordenar-catalogo" name="ordenar">
-                            <option value="relevancia">Relevância</option>
-                            <option value="preco">Preço</option>
-                            <option value="nome">Nome</option>
+                        </div>
+                        <p class="empty-state" hidden="" id="catalog-empty">
+                            Nenhum produto encontrado. Ajuste os filtros ou a busca.
+                        </p>
+                        <div class="product-grid" id="catalog-grid">
+                            <article class="product-card card" data-category="cadeiras" data-material="corda" data-name="Poltrona Lido – Coleção Erba" data-price="289990" data-product="lido">
+                                <figure class="product-photo">
+                                    <img alt="Poltrona Lido – Coleção Erba (foto ilustrativa)" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1200px) 350px, (min-width: 540px) 45vw, 95vw" src="imagens/produtos/poltrona-1-20.png.webp" srcset="imagens/produtos/poltrona-1-20.png-640.webp 640w, imagens/produtos/poltrona-1-20.png.webp 1600w" width="1600"/>
+                                    <figcaption>
+                                        Foto ilustrativa
+                                    </figcaption>
+                                </figure>
+                                <div class="card-body product-body">
+                                    <h3>
+                                        Poltrona Lido – Coleção Erba
+                                    </h3>
+                                    <p class="price">
+                                        R$ 2.899,90
+                                    </p>
+                                    <p class="product-description">
+                                        Poltrona para áreas externas, com desenho envolvente.
+                                    </p>
+                                    <div class="product-actions">
+                                        <button class="btn btn-outline-primary" data-detail="lido" type="button">
+                                            Ver detalhes
+                                        </button>
+                                        <button aria-label="Favoritar Poltrona Lido – Coleção Erba" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="lido" type="button">
+                                            <i aria-hidden="true" class="bi bi-heart">
+                                            </i>
+                                        </button>
+                                        <button aria-label="Adicionar Poltrona Lido – Coleção Erba ao carrinho" class="btn btn-primary icon-button" data-add="lido" type="button">
+                                            <i aria-hidden="true" class="bi bi-bag-plus">
+                                            </i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product-card card" data-category="cadeiras" data-material="corda" data-name="Chaise Bari em Tela Sling" data-price="345000" data-product="chaise">
+                                <figure class="product-photo">
+                                    <img alt="Chaise Bari em Tela Sling (foto ilustrativa)" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1200px) 350px, (min-width: 540px) 45vw, 95vw" src="imagens/produtos/Cadeira-1-11.png.webp" srcset="imagens/produtos/Cadeira-1-11.png-640.webp 640w, imagens/produtos/Cadeira-1-11.png.webp 1600w" width="1600"/>
+                                    <figcaption>
+                                        Foto ilustrativa
+                                    </figcaption>
+                                </figure>
+                                <div class="card-body product-body">
+                                    <h3>
+                                        Chaise Bari em Tela Sling
+                                    </h3>
+                                    <p class="price">
+                                        R$ 3.450,00
+                                    </p>
+                                    <p class="product-description">
+                                        Chaise para momentos de descanso ao ar livre.
+                                    </p>
+                                    <div class="product-actions">
+                                        <button class="btn btn-outline-primary" data-detail="chaise" type="button">
+                                            Ver detalhes
+                                        </button>
+                                        <button aria-label="Favoritar Chaise Bari em Tela Sling" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="chaise" type="button">
+                                            <i aria-hidden="true" class="bi bi-heart">
+                                            </i>
+                                        </button>
+                                        <button aria-label="Adicionar Chaise Bari em Tela Sling ao carrinho" class="btn btn-primary icon-button" data-add="chaise" type="button">
+                                            <i aria-hidden="true" class="bi bi-bag-plus">
+                                            </i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product-card card" data-category="moveis" data-material="cumaru" data-name="Mesa de Centro Jurerê Cumaru" data-price="189000" data-product="jurere">
+                                <figure class="product-photo">
+                                    <img alt="Mesa de Centro Jurerê Cumaru (foto ilustrativa)" decoding="async" height="681" loading="lazy" sizes="(min-width: 1200px) 350px, (min-width: 540px) 45vw, 95vw" src="imagens/ambientes/mobiliario_area_exerna_hidrotec-1.webp" srcset="imagens/ambientes/mobiliario_area_exerna_hidrotec-1-640.webp 640w, imagens/ambientes/mobiliario_area_exerna_hidrotec-1.webp 976w" width="976"/>
+                                    <figcaption>
+                                        Foto ilustrativa
+                                    </figcaption>
+                                </figure>
+                                <div class="card-body product-body">
+                                    <h3>
+                                        Mesa de Centro Jurerê Cumaru
+                                    </h3>
+                                    <p class="price">
+                                        R$ 1.890,00
+                                    </p>
+                                    <p class="product-description">
+                                        Mesa de centro para compor áreas de convivência.
+                                    </p>
+                                    <div class="product-actions">
+                                        <button class="btn btn-outline-primary" data-detail="jurere" type="button">
+                                            Ver detalhes
+                                        </button>
+                                        <button aria-label="Favoritar Mesa de Centro Jurerê Cumaru" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="jurere" type="button">
+                                            <i aria-hidden="true" class="bi bi-heart">
+                                            </i>
+                                        </button>
+                                        <button aria-label="Adicionar Mesa de Centro Jurerê Cumaru ao carrinho" class="btn btn-primary icon-button" data-add="jurere" type="button">
+                                            <i aria-hidden="true" class="bi bi-bag-plus">
+                                            </i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product-card card" data-category="cadeiras" data-material="corda" data-name="Poltrona Capri Corda Náutica" data-price="249990" data-product="capri">
+                                <figure class="product-photo">
+                                    <img alt="Poltrona Capri Corda Náutica (foto ilustrativa)" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1200px) 350px, (min-width: 540px) 45vw, 95vw" src="imagens/produtos/poltrona-1-17.png.webp" srcset="imagens/produtos/poltrona-1-17.png-640.webp 640w, imagens/produtos/poltrona-1-17.png.webp 1600w" width="1600"/>
+                                    <figcaption>
+                                        Foto ilustrativa
+                                    </figcaption>
+                                </figure>
+                                <div class="card-body product-body">
+                                    <h3>
+                                        Poltrona Capri Corda Náutica
+                                    </h3>
+                                    <p class="price">
+                                        R$ 2.499,90
+                                    </p>
+                                    <p class="product-description">
+                                        Poltrona de trama náutica para varandas.
+                                    </p>
+                                    <div class="product-actions">
+                                        <button class="btn btn-outline-primary" data-detail="capri" type="button">
+                                            Ver detalhes
+                                        </button>
+                                        <button aria-label="Favoritar Poltrona Capri Corda Náutica" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="capri" type="button">
+                                            <i aria-hidden="true" class="bi bi-heart">
+                                            </i>
+                                        </button>
+                                        <button aria-label="Adicionar Poltrona Capri Corda Náutica ao carrinho" class="btn btn-primary icon-button" data-add="capri" type="button">
+                                            <i aria-hidden="true" class="bi bi-bag-plus">
+                                            </i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product-card card" data-category="cadeiras" data-material="corda" data-name="Poltrona de Balanço Turim" data-price="419000" data-product="turim">
+                                <figure class="product-photo">
+                                    <img alt="Poltrona de Balanço Turim (foto ilustrativa)" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1200px) 350px, (min-width: 540px) 45vw, 95vw" src="imagens/produtos/Cadeira-1-5.png.webp" srcset="imagens/produtos/Cadeira-1-5.png-640.webp 640w, imagens/produtos/Cadeira-1-5.png.webp 1600w" width="1600"/>
+                                    <figcaption>
+                                        Foto ilustrativa
+                                    </figcaption>
+                                </figure>
+                                <div class="card-body product-body">
+                                    <h3>
+                                        Poltrona de Balanço Turim
+                                    </h3>
+                                    <p class="price">
+                                        R$ 4.190,00
+                                    </p>
+                                    <p class="product-description">
+                                        Assento de balanço para momentos de lazer.
+                                    </p>
+                                    <div class="product-actions">
+                                        <button class="btn btn-outline-primary" data-detail="turim" type="button">
+                                            Ver detalhes
+                                        </button>
+                                        <button aria-label="Favoritar Poltrona de Balanço Turim" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="turim" type="button">
+                                            <i aria-hidden="true" class="bi bi-heart">
+                                            </i>
+                                        </button>
+                                        <button aria-label="Adicionar Poltrona de Balanço Turim ao carrinho" class="btn btn-primary icon-button" data-add="turim" type="button">
+                                            <i aria-hidden="true" class="bi bi-bag-plus">
+                                            </i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product-card card" data-category="moveis" data-material="aluminio" data-name="Mesa Lateral Bari Alumínio" data-price="98000" data-product="bari">
+                                <figure class="product-photo">
+                                    <img alt="Mesa Lateral Bari Alumínio (foto ilustrativa)" decoding="async" height="681" loading="lazy" sizes="(min-width: 1200px) 350px, (min-width: 540px) 45vw, 95vw" src="imagens/ambientes/mobiliario_area_exerna_hidrotec-2.webp" srcset="imagens/ambientes/mobiliario_area_exerna_hidrotec-2-640.webp 640w, imagens/ambientes/mobiliario_area_exerna_hidrotec-2.webp 976w" width="976"/>
+                                    <figcaption>
+                                        Foto ilustrativa
+                                    </figcaption>
+                                </figure>
+                                <div class="card-body product-body">
+                                    <h3>
+                                        Mesa Lateral Bari Alumínio
+                                    </h3>
+                                    <p class="price">
+                                        R$ 980,00
+                                    </p>
+                                    <p class="product-description">
+                                        Mesa lateral para apoiar objetos em ambientes externos.
+                                    </p>
+                                    <div class="product-actions">
+                                        <button class="btn btn-outline-primary" data-detail="bari" type="button">
+                                            Ver detalhes
+                                        </button>
+                                        <button aria-label="Favoritar Mesa Lateral Bari Alumínio" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="bari" type="button">
+                                            <i aria-hidden="true" class="bi bi-heart">
+                                            </i>
+                                        </button>
+                                        <button aria-label="Adicionar Mesa Lateral Bari Alumínio ao carrinho" class="btn btn-primary icon-button" data-add="bari" type="button">
+                                            <i aria-hidden="true" class="bi bi-bag-plus">
+                                            </i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product-card card" data-category="cadeiras" data-material="aluminio" data-name="Poltrona Búzios Giratória" data-price="269000" data-product="buzios">
+                                <figure class="product-photo">
+                                    <img alt="Poltrona Búzios Giratória (foto ilustrativa)" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1200px) 350px, (min-width: 540px) 45vw, 95vw" src="imagens/produtos/poltrona-1-1.png.webp" srcset="imagens/produtos/poltrona-1-1.png-640.webp 640w, imagens/produtos/poltrona-1-1.png.webp 1600w" width="1600"/>
+                                    <figcaption>
+                                        Foto ilustrativa
+                                    </figcaption>
+                                </figure>
+                                <div class="card-body product-body">
+                                    <h3>
+                                        Poltrona Búzios Giratória
+                                    </h3>
+                                    <p class="price">
+                                        R$ 2.690,00
+                                    </p>
+                                    <p class="product-description">
+                                        Poltrona de linhas contemporâneas.
+                                    </p>
+                                    <div class="product-actions">
+                                        <button class="btn btn-outline-primary" data-detail="buzios" type="button">
+                                            Ver detalhes
+                                        </button>
+                                        <button aria-label="Favoritar Poltrona Búzios Giratória" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="buzios" type="button">
+                                            <i aria-hidden="true" class="bi bi-heart">
+                                            </i>
+                                        </button>
+                                        <button aria-label="Adicionar Poltrona Búzios Giratória ao carrinho" class="btn btn-primary icon-button" data-add="buzios" type="button">
+                                            <i aria-hidden="true" class="bi bi-bag-plus">
+                                            </i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product-card card" data-category="cadeiras" data-material="aluminio" data-name="Espreguiçadeira Linea" data-price="319000" data-product="linea">
+                                <figure class="product-photo">
+                                    <img alt="Espreguiçadeira Linea (foto ilustrativa)" decoding="async" height="1068" loading="lazy" sizes="(min-width: 1200px) 350px, (min-width: 540px) 45vw, 95vw" src="imagens/ambientes/mobiliario_area_exerna_hidrotec-7.webp" srcset="imagens/ambientes/mobiliario_area_exerna_hidrotec-7-640.webp 640w, imagens/ambientes/mobiliario_area_exerna_hidrotec-7.webp 1600w" width="1600"/>
+                                    <figcaption>
+                                        Foto ilustrativa
+                                    </figcaption>
+                                </figure>
+                                <div class="card-body product-body">
+                                    <h3>
+                                        Espreguiçadeira Linea
+                                    </h3>
+                                    <p class="price">
+                                        R$ 3.190,00
+                                    </p>
+                                    <p class="product-description">
+                                        Espreguiçadeira para decks e piscinas.
+                                    </p>
+                                    <div class="product-actions">
+                                        <button class="btn btn-outline-primary" data-detail="linea" type="button">
+                                            Ver detalhes
+                                        </button>
+                                        <button aria-label="Favoritar Espreguiçadeira Linea" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="linea" type="button">
+                                            <i aria-hidden="true" class="bi bi-heart">
+                                            </i>
+                                        </button>
+                                        <button aria-label="Adicionar Espreguiçadeira Linea ao carrinho" class="btn btn-primary icon-button" data-add="linea" type="button">
+                                            <i aria-hidden="true" class="bi bi-bag-plus">
+                                            </i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product-card card" data-category="cadeiras" data-material="corda" data-name="Poltrona Luna Erba" data-price="235000" data-product="luna">
+                                <figure class="product-photo">
+                                    <img alt="Poltrona Luna Erba (foto ilustrativa)" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1200px) 350px, (min-width: 540px) 45vw, 95vw" src="imagens/produtos/poltrona-1-12.png.webp" srcset="imagens/produtos/poltrona-1-12.png-640.webp 640w, imagens/produtos/poltrona-1-12.png.webp 1600w" width="1600"/>
+                                    <figcaption>
+                                        Foto ilustrativa
+                                    </figcaption>
+                                </figure>
+                                <div class="card-body product-body">
+                                    <h3>
+                                        Poltrona Luna Erba
+                                    </h3>
+                                    <p class="price">
+                                        R$ 2.350,00
+                                    </p>
+                                    <p class="product-description">
+                                        Poltrona com design leve para áreas de convivência.
+                                    </p>
+                                    <div class="product-actions">
+                                        <button class="btn btn-outline-primary" data-detail="luna" type="button">
+                                            Ver detalhes
+                                        </button>
+                                        <button aria-label="Favoritar Poltrona Luna Erba" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="luna" type="button">
+                                            <i aria-hidden="true" class="bi bi-heart">
+                                            </i>
+                                        </button>
+                                        <button aria-label="Adicionar Poltrona Luna Erba ao carrinho" class="btn btn-primary icon-button" data-add="luna" type="button">
+                                            <i aria-hidden="true" class="bi bi-bag-plus">
+                                            </i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product-card card" data-category="moveis" data-material="aluminio" data-name="Sofá Outdoor Arrastão" data-price="489000" data-product="arrastao">
+                                <figure class="product-photo">
+                                    <img alt="Sofá Outdoor Arrastão (foto ilustrativa)" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1200px) 350px, (min-width: 540px) 45vw, 95vw" src="imagens/produtos/Sofa-1-14.png.webp" srcset="imagens/produtos/Sofa-1-14.png-640.webp 640w, imagens/produtos/Sofa-1-14.png.webp 1600w" width="1600"/>
+                                    <figcaption>
+                                        Foto ilustrativa
+                                    </figcaption>
+                                </figure>
+                                <div class="card-body product-body">
+                                    <h3>
+                                        Sofá Outdoor Arrastão
+                                    </h3>
+                                    <p class="price">
+                                        R$ 4.890,00
+                                    </p>
+                                    <p class="product-description">
+                                        Sofá para espaços externos e residenciais.
+                                    </p>
+                                    <div class="product-actions">
+                                        <button class="btn btn-outline-primary" data-detail="arrastao" type="button">
+                                            Ver detalhes
+                                        </button>
+                                        <button aria-label="Favoritar Sofá Outdoor Arrastão" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="arrastao" type="button">
+                                            <i aria-hidden="true" class="bi bi-heart">
+                                            </i>
+                                        </button>
+                                        <button aria-label="Adicionar Sofá Outdoor Arrastão ao carrinho" class="btn btn-primary icon-button" data-add="arrastao" type="button">
+                                            <i aria-hidden="true" class="bi bi-bag-plus">
+                                            </i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product-card card" data-category="cadeiras" data-material="outros" data-name="Cadeira Ergonômica" data-price="29990" data-product="ergonomica">
+                                <figure class="product-photo">
+                                    <img alt="Cadeira Ergonômica (foto ilustrativa)" decoding="async" height="1200" loading="lazy" sizes="(min-width: 1200px) 350px, (min-width: 540px) 45vw, 95vw" src="imagens/produtos/Cadeira-1-9.png.webp" srcset="imagens/produtos/Cadeira-1-9.png-640.webp 640w, imagens/produtos/Cadeira-1-9.png.webp 1600w" width="1600"/>
+                                    <figcaption>
+                                        Foto ilustrativa
+                                    </figcaption>
+                                </figure>
+                                <div class="card-body product-body">
+                                    <h3>
+                                        Cadeira Ergonômica
+                                    </h3>
+                                    <p class="price">
+                                        R$ 299,90
+                                    </p>
+                                    <p class="product-description">
+                                        Cadeira de uso cotidiano; imagem de referência.
+                                    </p>
+                                    <div class="product-actions">
+                                        <button class="btn btn-outline-primary" data-detail="ergonomica" type="button">
+                                            Ver detalhes
+                                        </button>
+                                        <button aria-label="Favoritar Cadeira Ergonômica" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="ergonomica" type="button">
+                                            <i aria-hidden="true" class="bi bi-heart">
+                                            </i>
+                                        </button>
+                                        <button aria-label="Adicionar Cadeira Ergonômica ao carrinho" class="btn btn-primary icon-button" data-add="ergonomica" type="button">
+                                            <i aria-hidden="true" class="bi bi-bag-plus">
+                                            </i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product-card card" data-category="moveis" data-material="outros" data-name="Mesa de Escritório" data-price="29990" data-product="mesa">
+                                <figure class="product-photo">
+                                    <img alt="Mesa de Escritório (foto ilustrativa)" data-photo-source="https://www.pexels.com/photo/cozy-minimalist-home-office-with-wooden-desk-28668434/" decoding="async" height="675" loading="lazy" src="https://images.pexels.com/photos/28668434/pexels-photo-28668434.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" width="900"/>
+                                    <figcaption>
+                                        Foto ilustrativa
+                                    </figcaption>
+                                </figure>
+                                <div class="card-body product-body">
+                                    <h3>
+                                        Mesa de Escritório
+                                    </h3>
+                                    <p class="price">
+                                        R$ 299,90
+                                    </p>
+                                    <p class="product-description">
+                                        Mesa de trabalho para o escritório.
+                                    </p>
+                                    <div class="product-actions">
+                                        <button class="btn btn-outline-primary" data-detail="mesa" type="button">
+                                            Ver detalhes
+                                        </button>
+                                        <button aria-label="Favoritar Mesa de Escritório" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="mesa" type="button">
+                                            <i aria-hidden="true" class="bi bi-heart">
+                                            </i>
+                                        </button>
+                                        <button aria-label="Adicionar Mesa de Escritório ao carrinho" class="btn btn-primary icon-button" data-add="mesa" type="button">
+                                            <i aria-hidden="true" class="bi bi-bag-plus">
+                                            </i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product-card card" data-category="iluminacao" data-material="outros" data-name="Luminária LED" data-price="29990" data-product="led">
+                                <figure class="product-photo">
+                                    <img alt="Luminária LED (foto ilustrativa)" data-photo-source="https://www.pexels.com/photo/office-space-with-laptop-on-the-desk-11784437/" decoding="async" height="675" loading="lazy" src="https://images.pexels.com/photos/11784437/pexels-photo-11784437.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" width="900"/>
+                                    <figcaption>
+                                        Foto ilustrativa
+                                    </figcaption>
+                                </figure>
+                                <div class="card-body product-body">
+                                    <h3>
+                                        Luminária LED
+                                    </h3>
+                                    <p class="price">
+                                        R$ 299,90
+                                    </p>
+                                    <p class="product-description">
+                                        Luminária de mesa para espaços de trabalho.
+                                    </p>
+                                    <div class="product-actions">
+                                        <button class="btn btn-outline-primary" data-detail="led" type="button">
+                                            Ver detalhes
+                                        </button>
+                                        <button aria-label="Favoritar Luminária LED" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="led" type="button">
+                                            <i aria-hidden="true" class="bi bi-heart">
+                                            </i>
+                                        </button>
+                                        <button aria-label="Adicionar Luminária LED ao carrinho" class="btn btn-primary icon-button" data-add="led" type="button">
+                                            <i aria-hidden="true" class="bi bi-bag-plus">
+                                            </i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product-card card" data-category="acessorios" data-material="outros" data-name="Apoio para Pés" data-price="29990" data-product="pufe">
+                                <figure class="product-photo">
+                                    <img alt="Apoio para Pés (foto ilustrativa)" data-photo-source="https://www.pexels.com/photo/minimalist-boucle-seat-with-book-27495833/" decoding="async" height="675" loading="lazy" src="https://images.pexels.com/photos/27495833/pexels-photo-27495833.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" width="900"/>
+                                    <figcaption>
+                                        Foto ilustrativa
+                                    </figcaption>
+                                </figure>
+                                <div class="card-body product-body">
+                                    <h3>
+                                        Apoio para Pés
+                                    </h3>
+                                    <p class="price">
+                                        R$ 299,90
+                                    </p>
+                                    <p class="product-description">
+                                        Pufe estofado para descanso.
+                                    </p>
+                                    <div class="product-actions">
+                                        <button class="btn btn-outline-primary" data-detail="pufe" type="button">
+                                            Ver detalhes
+                                        </button>
+                                        <button aria-label="Favoritar Apoio para Pés" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="pufe" type="button">
+                                            <i aria-hidden="true" class="bi bi-heart">
+                                            </i>
+                                        </button>
+                                        <button aria-label="Adicionar Apoio para Pés ao carrinho" class="btn btn-primary icon-button" data-add="pufe" type="button">
+                                            <i aria-hidden="true" class="bi bi-bag-plus">
+                                            </i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product-card card" data-category="acessorios" data-material="outros" data-name="Suporte para Monitor" data-price="29990" data-product="suporte">
+                                <figure class="product-photo">
+                                    <img alt="Suporte para Monitor (foto ilustrativa)" data-photo-source="https://www.pexels.com/photo/modern-workspace-with-keyboard-and-mouse-31726724/" decoding="async" height="675" loading="lazy" src="https://images.pexels.com/photos/31726724/pexels-photo-31726724.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" width="900"/>
+                                    <figcaption>
+                                        Foto ilustrativa
+                                    </figcaption>
+                                </figure>
+                                <div class="card-body product-body">
+                                    <h3>
+                                        Suporte para Monitor
+                                    </h3>
+                                    <p class="price">
+                                        R$ 299,90
+                                    </p>
+                                    <p class="product-description">
+                                        Suporte para organizar a estação de trabalho.
+                                    </p>
+                                    <div class="product-actions">
+                                        <button class="btn btn-outline-primary" data-detail="suporte" type="button">
+                                            Ver detalhes
+                                        </button>
+                                        <button aria-label="Favoritar Suporte para Monitor" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="suporte" type="button">
+                                            <i aria-hidden="true" class="bi bi-heart">
+                                            </i>
+                                        </button>
+                                        <button aria-label="Adicionar Suporte para Monitor ao carrinho" class="btn btn-primary icon-button" data-add="suporte" type="button">
+                                            <i aria-hidden="true" class="bi bi-bag-plus">
+                                            </i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="product-card card" data-category="acessorios" data-material="outros" data-name="Kit Teclado e Mouse" data-price="29990" data-product="kit">
+                                <figure class="product-photo">
+                                    <img alt="Kit Teclado e Mouse (foto ilustrativa)" data-photo-source="https://www.pexels.com/photo/a-desk-with-a-keyboard-and-mouse-on-it-28228014/" decoding="async" height="675" loading="lazy" src="https://images.pexels.com/photos/28228014/pexels-photo-28228014.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" width="900"/>
+                                    <figcaption>
+                                        Foto ilustrativa
+                                    </figcaption>
+                                </figure>
+                                <div class="card-body product-body">
+                                    <h3>
+                                        Kit Teclado e Mouse
+                                    </h3>
+                                    <p class="price">
+                                        R$ 299,90
+                                    </p>
+                                    <p class="product-description">
+                                        Acessórios para a estação de trabalho.
+                                    </p>
+                                    <div class="product-actions">
+                                        <button class="btn btn-outline-primary" data-detail="kit" type="button">
+                                            Ver detalhes
+                                        </button>
+                                        <button aria-label="Favoritar Kit Teclado e Mouse" aria-pressed="false" class="btn btn-outline-primary icon-button" data-favorite="kit" type="button">
+                                            <i aria-hidden="true" class="bi bi-heart">
+                                            </i>
+                                        </button>
+                                        <button aria-label="Adicionar Kit Teclado e Mouse ao carrinho" class="btn btn-primary icon-button" data-add="kit" type="button">
+                                            <i aria-hidden="true" class="bi bi-bag-plus">
+                                            </i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- 4. Galeria com lightbox -->
+            <section aria-labelledby="galeria-titulo" class="section-panel" id="galeria">
+                <h2 id="galeria-titulo">
+                    Galeria de ambientes
+                </h2>
+                <p class="section-description">
+                    Inspire-se com espaços corporativos, varandas, piscinas e jardins. Clique para ampliar.
+                </p>
+                <div class="gallery-grid">
+                    <figure class="gallery-card">
+                        <button aria-label="Ampliar: Lounge de piscina e área externa" class="gallery-button" data-gallery="0" type="button">
+                            <img alt="Lounge de piscina e área externa" decoding="async" height="1068" loading="lazy" sizes="(min-width: 992px) 300px, (min-width: 540px) 45vw, 95vw" src="imagens/ambientes/mobiliario_area_exerna_hidrotec-4.webp" srcset="imagens/ambientes/mobiliario_area_exerna_hidrotec-4-640.webp 640w, imagens/ambientes/mobiliario_area_exerna_hidrotec-4.webp 1600w" width="1600"/>
+                            <span class="gallery-zoom">
+                                <i aria-hidden="true" class="bi bi-arrows-fullscreen">
+                                </i>
+                            </span>
+                        </button>
+                        <figcaption>
+                            Lounge de piscina e área externa
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-card">
+                        <button aria-label="Ampliar: Varanda gourmet residencial" class="gallery-button" data-gallery="1" type="button">
+                            <img alt="Varanda gourmet residencial" decoding="async" height="681" loading="lazy" sizes="(min-width: 992px) 300px, (min-width: 540px) 45vw, 95vw" src="imagens/ambientes/mobiliario_area_exerna_hidrotec-2.webp" srcset="imagens/ambientes/mobiliario_area_exerna_hidrotec-2-640.webp 640w, imagens/ambientes/mobiliario_area_exerna_hidrotec-2.webp 976w" width="976"/>
+                            <span class="gallery-zoom">
+                                <i aria-hidden="true" class="bi bi-arrows-fullscreen">
+                                </i>
+                            </span>
+                        </button>
+                        <figcaption>
+                            Varanda gourmet residencial
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-card">
+                        <button aria-label="Ampliar: Espaço corporativo e convivência" class="gallery-button" data-gallery="2" type="button">
+                            <img alt="Espaço corporativo e convivência" data-photo-source="https://www.pexels.com/photo/modern-lobby-with-brown-leather-sofa-and-decor-29394580/" decoding="async" height="675" loading="lazy" src="https://images.pexels.com/photos/29394580/pexels-photo-29394580.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" width="900"/>
+                            <span class="gallery-zoom">
+                                <i aria-hidden="true" class="bi bi-arrows-fullscreen">
+                                </i>
+                            </span>
+                        </button>
+                        <figcaption>
+                            Espaço corporativo e convivência
+                            ·
+                            <a href="https://www.pexels.com/photo/modern-lobby-with-brown-leather-sofa-and-decor-29394580/" rel="noopener noreferrer" target="_blank">
+                                Fonte da foto
+                            </a>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-card">
+                        <button aria-label="Ampliar: Deck de condomínio e resort" class="gallery-button" data-gallery="3" type="button">
+                            <img alt="Deck de condomínio e resort" decoding="async" height="1068" loading="lazy" sizes="(min-width: 992px) 300px, (min-width: 540px) 45vw, 95vw" src="imagens/ambientes/mobiliario_area_exerna_hidrotec-7.webp" srcset="imagens/ambientes/mobiliario_area_exerna_hidrotec-7-640.webp 640w, imagens/ambientes/mobiliario_area_exerna_hidrotec-7.webp 1600w" width="1600"/>
+                            <span class="gallery-zoom">
+                                <i aria-hidden="true" class="bi bi-arrows-fullscreen">
+                                </i>
+                            </span>
+                        </button>
+                        <figcaption>
+                            Deck de condomínio e resort
+                        </figcaption>
+                    </figure>
+                </div>
+            </section>
+            <!-- 5. Sobre -->
+            <section aria-labelledby="sobre-titulo" class="section-panel" id="sobre">
+                <h2 id="sobre-titulo">
+                    Sobre a NovaBreeze Móveis
+                </h2>
+                <p class="section-description">
+                    Transformando ambientes em espaços de produtividade, lazer e bem-estar.
+                </p>
+                <div class="about-layout">
+                    <div>
+                        <h3>
+                            Nossa história
+                        </h3>
+                        <p>
+                            A NovaBreeze nasceu com o propósito de oferecer soluções modernas e funcionais para ambientes profissionais, áreas externas e residenciais.
+                        </p>
+                        <p>
+                            Inspirada na excelência artesanal das tramas, na resistência do alumínio e na nobreza da madeira natural, nossa mobília é pensada para durar no tempo, na forma e no conceito.
+                        </p>
+                        <h3>
+                            Nossa missão
+                        </h3>
+                        <p>
+                            Proporcionar ambientes de trabalho, lazer e convivência mais confortáveis, organizados e produtivos.
+                        </p>
+                        <a class="btn btn-primary" href="#produtos">
+                            Conheça nossos produtos
+                        </a>
+                    </div>
+                    <figure>
+                        <img alt="Logotipo NovaBreeze Móveis" decoding="async" height="650" loading="lazy" src="imagens/logos/logo-novabreeze-vertical.webp" width="683"/>
+                    </figure>
+                </div>
+                <h3>
+                    Nossos diferenciais
+                </h3>
+                <div class="benefit-grid">
+                    <article>
+                        <i aria-hidden="true" class="bi bi-truck">
+                        </i>
+                        <h4>
+                            Entrega segura
+                        </h4>
+                    </article>
+                    <article>
+                        <i aria-hidden="true" class="bi bi-shield-check">
+                        </i>
+                        <h4>
+                            Qualidade garantida
+                        </h4>
+                    </article>
+                    <article>
+                        <i aria-hidden="true" class="bi bi-headset">
+                        </i>
+                        <h4>
+                            Atendimento especializado
+                        </h4>
+                    </article>
+                </div>
+            </section>
+            <!-- 6. Favoritos -->
+            <section aria-labelledby="favoritos-titulo" class="section-panel" id="favoritos">
+                <h2 id="favoritos-titulo">
+                    Meus favoritos
+                </h2>
+                <p class="section-description">
+                    Confira os produtos que você salvou.
+                </p>
+                <div class="catalog-toolbar">
+                    <p id="favorite-count" role="status">
+                        Nenhum produto salvo
+                    </p>
+                    <div>
+                        <label for="ordenar-favoritos">
+                            Ordenar por
+                        </label>
+                        <select class="form-select" id="ordenar-favoritos">
+                            <option value="recentes">
+                                Mais recentes
+                            </option>
+                            <option value="menor">
+                                Menor preço
+                            </option>
+                            <option value="maior">
+                                Maior preço
+                            </option>
                         </select>
                     </div>
-
-                    <!-- Grade de 4 Produtos conforme o Wireframe -->
-                    <div class="catalogo-grade">
-                        <article>
-                            <figure class="foto-ilustrativa">
-                                <img src="imagens/poltrona-1-1.png.webp" alt="Foto ilustrativa: Mesa de Escritório - Poltrona Búzios"><figcaption>Foto ilustrativa</figcaption>
-                            </figure>
-                            <h3>Mesa de Escritório - Poltrona Búzios Giratória</h3>
-                            <p>R$ 2.690,00</p>
-                            <a href="#detalhe-produto">Ver detalhes</a>
-                        </article>
-
-                        <article>
-                            <figure class="foto-ilustrativa">
-                                <img src="imagens/mobiliario_area_exerna_hidrotec-7.webp" alt="Foto ilustrativa: Luminária LED - Espreguiçadeira Linea"><figcaption>Foto ilustrativa</figcaption>
-                            </figure>
-                            <h3>Luminária LED - Espreguiçadeira Linea</h3>
-                            <p>R$ 3.190,00</p>
-                            <a href="#detalhe-produto">Ver detalhes</a>
-                        </article>
-
-                        <article>
-                            <figure class="foto-ilustrativa">
-                                <img src="imagens/poltrona-1-12.png.webp" alt="Foto ilustrativa: Produto 3 - Poltrona Luna"><figcaption>Foto ilustrativa</figcaption>
-                            </figure>
-                            <h3>Produto 3 - Poltrona Luna Erba</h3>
-                            <p>R$ 2.350,00</p>
-                            <a href="#detalhe-produto">Ver detalhes</a>
-                        </article>
-
-                        <article>
-                            <figure class="foto-ilustrativa">
-                                <img src="imagens/Sofa-1-14.png.webp" alt="Foto ilustrativa: Produto 4 - Sofá Outdoor Arrastão"><figcaption>Foto ilustrativa</figcaption>
-                            </figure>
-                            <h3>Produto 4 - Sofá Outdoor Arrastão</h3>
-                            <p>R$ 4.890,00</p>
-                            <a href="#detalhe-produto">Ver detalhes</a>
-                        </article>
-                    </div>
                 </div>
-            </div>
-        </section>
-
-        <hr>
-
-        <!-- =================================================================
-             3. DETALHE DO PRODUTO 
-             ================================================================= -->
-        <section id="detalhe-produto">
-            <!-- Breadcrumb -->
-            <nav aria-label="Trilha de navegação">
-                <p><a href="#inicio">HOME</a> / <a href="#categorias">CATEGORIA</a> / <span>PRODUTO</span></p>
-            </nav>
-
-            <div>
-                <!-- Galeria de Fotos do Produto -->
-                <div>
-                    <figure>
-                        <img src="imagens/poltrona-1-20.png.webp" alt="Imagem principal do produto">
-                        <figcaption>Imagem principal - Poltrona Lido NOVABREEZE</figcaption>
-                    </figure>
-                    <!-- 3 Miniaturas abaixo da imagem principal -->
-                    <div>
-                        <figure><img src="imagens/poltrona-1-1.png.webp" alt="Miniatura 1 do produto"></figure>
-                        <figure><img src="imagens/poltrona-1-12.png.webp" alt="Miniatura 2 do produto"></figure>
-                        <figure><img src="imagens/poltrona-1-29.png.webp" alt="Miniatura 3 do produto"></figure>
-                    </div>
+                <div class="product-grid" id="favorite-grid">
                 </div>
-
-                <!-- Informações de Compra -->
-                <div>
-                    <h2>Poltrona Lido - Linha Outdoor NOVABREEZE</h2>
-                    <div class="product-rating" aria-label="Avaliação média 4,8 de 5 estrelas">
-                        <span class="stars">★★★★★</span>
-                        <strong>4,8/5</strong>
-                        <a href="#avaliacoes">(32 avaliações)</a>
-                    </div>
-                    <p><strong>R$ 899,90</strong></p>
-                    <p>Descrição e especificações técnicas: Mobiliário assinado com estrutura em alumínio, trama artesanal resistente ao sol e acabamento de alto padrão.</p>
-
-                    <form action="#carrinho" method="post">
-                        <div>
-                            <label for="qtd-produto">Quantidade:</label>
-                            <button type="button" aria-label="Diminuir quantidade">-</button>
-                            <input type="number" id="qtd-produto" name="quantidade" value="1" min="1" max="20">
-                            <button type="button" aria-label="Aumentar quantidade">+</button>
-                        </div>
-
-                        <div>
-                            <button type="submit">ADICIONAR AO CARRINHO</button>
-                        </div>
-
-                        <div>
-                            <a href="#favoritos">♡ Adicionar aos favoritos</a>
-                        </div>
-                    </form>
-                </div>
-            </div>
-
-            <!-- Descrição Completa e Características -->
-            <div>
-                <h3>Descrição completa e características</h3>
-                <details open>
-                    <summary><strong>Informações técnicas, dimensões, materiais e garantia.</strong></summary>
-                    <ul>
-                        <li><strong>Dimensões:</strong> Largura: 100 cm | Profundidade: 86 cm | Altura: 81 cm</li>
-                        <li><strong>Materiais:</strong> Estrutura em alumínio com pintura eletrostática, detalhes em madeira Cumaru, corda náutica e tecido impermeável com proteção UV.</li>
-                        <li><strong>Garantia:</strong> 12 meses de garantia NOVABREEZE Móveis contra defeitos de fabricação.</li>
-                    </ul>
-                </details>
-            </div>
-
-            <!-- Avaliações e comentários de compradores -->
-            <section id="avaliacoes" class="reviews-section">
-                <div class="reviews-heading">
-                    <div>
-                        <h3>Avaliações de quem comprou</h3>
-                        <p>Opiniões de clientes que já receberam este produto.</p>
-                    </div>
-                    <div class="rating-overview">
-                        <strong>4,8</strong>
-                        <span class="stars">★★★★★</span>
-                        <small>32 avaliações</small>
-                    </div>
-                </div>
-                <div class="rating-bars" aria-label="Distribuição das avaliações">
-                    <div><span>5 estrelas</span><div class="rating-track"><span style="width:82%"></span></div><b>82%</b></div>
-                    <div><span>4 estrelas</span><div class="rating-track"><span style="width:13%"></span></div><b>13%</b></div>
-                    <div><span>3 estrelas</span><div class="rating-track"><span style="width:5%"></span></div><b>5%</b></div>
-                </div>
-                <div id="review-list" class="review-list">
-                    <article class="review-card">
-                        <div class="review-card-top"><strong>Mariana S.</strong><span class="stars">★★★★★</span></div>
-                        <small><i class="bi bi-patch-check-fill"></i> Compra verificada · 12/10/2026</small>
-                        <p>Produto lindo e confortável. O acabamento é excelente e combinou perfeitamente com a varanda.</p>
-                    </article>
-                    <article class="review-card">
-                        <div class="review-card-top"><strong>Ricardo M.</strong><span class="stars">★★★★★</span></div>
-                        <small><i class="bi bi-patch-check-fill"></i> Compra verificada · 03/09/2026</small>
-                        <p>Material resistente e entrega dentro do prazo. Recomendo!</p>
-                    </article>
-                </div>
-                <form id="review-form" class="review-form">
-                    <h4>Deixe sua avaliação</h4>
-                    <p>Compartilhe sua experiência com este produto.</p>
-                    <label for="review-name">Seu nome</label>
-                    <input id="review-name" name="name" type="text" placeholder="Como podemos chamar você?" required>
-                    <label for="review-rating">Sua nota</label>
-                    <select id="review-rating" name="rating" required>
-                        <option value="5">★★★★★ — Excelente</option>
-                        <option value="4">★★★★☆ — Muito bom</option>
-                        <option value="3">★★★☆☆ — Bom</option>
-                        <option value="2">★★☆☆☆ — Regular</option>
-                        <option value="1">★☆☆☆☆ — Ruim</option>
-                    </select>
-                    <label for="review-comment">Comentário</label>
-                    <textarea id="review-comment" name="comment" rows="3" placeholder="Conte o que achou do produto..." required></textarea>
-                    <button class="btn btn-primary" type="submit"><i class="bi bi-send"></i> Enviar avaliação</button>
-                    <small class="form-note">Demonstração acadêmica: avaliações são exibidas nesta sessão e não são enviadas a um servidor.</small>
-                </form>
+                <p class="empty-state" id="favorite-empty">
+                    Salve produtos com o botão de coração no catálogo.
+                </p>
             </section>
-        </section>
-
-        <hr>
-
-        <!-- =================================================================
-             4. GALERIA DE AMBIENTES (Seção de Galeria de Fotos)
-             ================================================================= -->
-        <section id="galeria">
-            <h2>Galeria de Ambientes NOVABREEZE MÓVEIS</h2>
-            <p>Inspire-se com ambientes corporativos, áreas de piscina, jardins e condomínios. As fotos são referências ilustrativas de decoração.</p>
-            <div>
-                <figure>
-                    <img src="imagens/mobiliario_area_exerna_hidrotec-4.webp" alt="Lounge externo com móveis NOVABREEZE">
-                    <figcaption>Lounge de Piscina e Área Externa</figcaption>
-                </figure>
-                <figure>
-                    <img src="imagens/mobiliario_area_exerna_hidrotec-2.webp" alt="Varanda gourmet com mesas e cadeiras NOVABREEZE">
-                    <figcaption>Varanda Gourmet Residencial</figcaption>
-                </figure>
-                <figure class="foto-banco">
-                        <img class="foto-externa" src="https://images.pexels.com/photos/29394580/pexels-photo-29394580.jpeg?cs=srgb&amp;dl=pexels-urfriendlyphotog-29394580.jpg&amp;fm=jpg" alt="Recepção com sofá e mesa de centro (foto ilustrativa)" loading="lazy" decoding="async" data-photo-source="https://www.pexels.com/photo/modern-lobby-with-brown-leather-sofa-and-decor-29394580/">
-                        <span class="foto-banco-selo" aria-hidden="true">Foto ilustrativa</span>
-                    <figcaption>Espaço Corporativo &amp; Convivência</figcaption>
-                </figure>
-                <figure>
-                    <img src="imagens/mobiliario_area_exerna_hidrotec-7.webp" alt="Condomínio mobiliado com chaises e ombrelones">
-                    <figcaption>Deck de Condomínio e Resort</figcaption>
-                </figure>
-            </div>
-        </section>
-
-        <hr>
-
-        <!-- =================================================================
-             5. SOBRE A EMPRESA 
-             ================================================================= -->
-        <section id="sobre">
-            <!-- Banner Topo Sobre -->
-            <div>
-                <figure>
-                    <img src="imagens/logo-novabreeze-vertical.webp" alt="Logotipo NOVABREEZE Móveis">
-                </figure>
-                <h2>SOBRE A NOVABREEZE MÓVEIS</h2>
-                <p>Transformando ambientes em espaços de produtividade, lazer e bem-estar.</p>
-            </div>
-
-            <!-- Nossa História (Texto à esquerda, Imagem à direita no Desktop) -->
-            <div>
-                <div>
-                    <h3>Nossa história</h3>
-                    <p>A <strong>NOVABREEZE Móveis</strong> nasceu com o propósito de oferecer soluções modernas e funcionais para ambientes profissionais, áreas externas e residenciais.</p>
-                    <p>Inspirada na excelência artesanal das tramas, na resistência do alumínio e na nobreza da madeira natural, nossa mobília é pensada para durar no tempo, na forma e no conceito.</p>
-                    <p>Nosso compromisso é unir conforto, qualidade e design.</p>
+            <!-- 7. Carrinho -->
+            <section aria-labelledby="carrinho-titulo" class="section-panel" id="carrinho">
+                <h2 id="carrinho-titulo">
+                    Meu carrinho
+                </h2>
+                <p class="section-description">
+                    Revise os produtos e as quantidades.
+                </p>
+                <div class="cart-layout">
+                    <div>
+                        <div class="cart-items" id="cart-items">
+                        </div>
+                        <p class="empty-state" id="cart-empty">
+                            Seu carrinho está vazio. Explore o catálogo.
+                        </p>
+                    </div>
+                    <aside aria-labelledby="resumo-titulo" class="order-summary">
+                        <h3 id="resumo-titulo">
+                            Resumo do pedido
+                        </h3>
+                        <p>
+                            Subtotal
+                            <strong id="cart-subtotal">
+                                R$ 0,00
+                            </strong>
+                        </p>
+                        <p>
+                            Frete
+                            <strong>
+                                A calcular
+                            </strong>
+                        </p>
+                        <hr/>
+                        <p>
+                            Total parcial
+                            <strong id="cart-total">
+                                R$ 0,00
+                            </strong>
+                        </p>
+                        <button class="btn btn-primary w-100" disabled="" id="checkout" type="button">
+                            Simular finalização
+                        </button>
+                        <small>
+                            Sem cobrança ou envio real.
+                        </small>
+                    </aside>
                 </div>
-                <figure>
-                    <img src="imagens/mobiliario_area_exerna_hidrotec-1.webp" alt="Imagem de ambiente decorado NOVABREEZE Móveis">
-                    <figcaption>Imagem de ambiente NOVABREEZE Móveis</figcaption>
-                </figure>
-            </div>
-
-            <!-- Nossos Diferenciais (3 Cards) -->
-            <div>
-                <h3>Nossos diferenciais</h3>
-                <div>
-                    <article>
-                        <span>🚚</span>
-                        <h4>Entrega segura</h4>
-                    </article>
-
-                    <article>
-                        <span>🛡️</span>
-                        <h4>Qualidade garantida</h4>
-                    </article>
-
-                    <article>
-                        <span>🎧</span>
-                        <h4>Atendimento especializado</h4>
-                    </article>
+            </section>
+            <!-- 8. Login: abas Bootstrap -->
+            <section aria-labelledby="login-titulo" class="section-panel" id="login">
+                <h2 id="login-titulo">
+                    Entre na sua conta
+                </h2>
+                <p class="section-description">
+                    Área do cliente demonstrativa — não use credenciais reais.
+                </p>
+                <div class="login-layout">
+                    <div class="login-benefits">
+                        <i aria-hidden="true" class="bi bi-person-check">
+                        </i>
+                        <h3>
+                            Sua experiência, do seu jeito.
+                        </h3>
+                        <p>
+                            Crie um perfil de demonstração para explorar o e-commerce.
+                        </p>
+                        <ul>
+                            <li>
+                                <i aria-hidden="true" class="bi bi-check-circle-fill">
+                                </i>
+                                Salve seus favoritos
+                            </li>
+                            <li>
+                                <i aria-hidden="true" class="bi bi-check-circle-fill">
+                                </i>
+                                Revise seu carrinho
+                            </li>
+                            <li>
+                                <i aria-hidden="true" class="bi bi-check-circle-fill">
+                                </i>
+                                Simule uma compra
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="login-card">
+                        <div aria-label="Acesso à conta" class="nav nav-tabs" id="account-tabs" role="tablist">
+                            <button aria-controls="signin-panel" aria-selected="true" class="nav-link active" data-bs-target="#signin-panel" data-bs-toggle="tab" id="signin-tab" role="tab" type="button">
+                                Entrar
+                            </button>
+                            <button aria-controls="signup-panel" aria-selected="false" class="nav-link" data-bs-target="#signup-panel" data-bs-toggle="tab" id="signup-tab" role="tab" type="button">
+                                Criar conta
+                            </button>
+                        </div>
+                        <div class="tab-content" id="account-content">
+                            <div aria-labelledby="signin-tab" class="tab-pane fade show active" id="signin-panel" role="tabpanel">
+                                <form class="stack-form" id="signin-form">
+                                    <label for="signin-email">
+                                        E-mail fictício
+                                    </label>
+                                    <input autocomplete="off" class="form-control" id="signin-email" maxlength="120" placeholder="cliente@exemplo.com" required="" type="email"/>
+                                    <label for="signin-password">
+                                        Senha fictícia
+                                    </label>
+                                    <input autocomplete="off" class="form-control" id="signin-password" maxlength="100" minlength="6" required="" type="password"/>
+                                    <button class="btn btn-primary" type="submit">
+                                        <i aria-hidden="true" class="bi bi-box-arrow-in-right">
+                                        </i>
+                                        Entrar
+                                    </button>
+                                </form>
+                            </div>
+                            <div aria-labelledby="signup-tab" class="tab-pane fade" id="signup-panel" role="tabpanel">
+                                <form class="stack-form" id="signup-form">
+                                    <label for="signup-name">
+                                        Nome de demonstração
+                                    </label>
+                                    <input autocomplete="off" class="form-control" id="signup-name" maxlength="60" minlength="2" required="" type="text"/>
+                                    <label for="signup-email">
+                                        E-mail fictício
+                                    </label>
+                                    <input autocomplete="off" class="form-control" id="signup-email" maxlength="120" required="" type="email"/>
+                                    <label for="signup-password">
+                                        Senha fictícia
+                                    </label>
+                                    <input autocomplete="off" class="form-control" id="signup-password" maxlength="100" minlength="6" required="" type="password"/>
+                                    <button class="btn btn-primary" type="submit">
+                                        <i aria-hidden="true" class="bi bi-person-plus">
+                                        </i>
+                                        Criar conta
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                        <div hidden="" id="profile-panel">
+                            <h3>
+                                Olá,
+                                <span id="profile-name">
+                                    Cliente
+                                </span>
+                                !
+                            </h3>
+                            <p>
+                                Perfil de demonstração ativo nesta sessão.
+                            </p>
+                            <a class="btn btn-outline-primary" href="#carrinho">
+                                Meu carrinho
+                            </a>
+                            <button class="btn btn-outline-secondary" id="logout-button" type="button">
+                                Sair da conta
+                            </button>
+                        </div>
+                        <p class="form-note">
+                            Não existe autenticação real. Senhas e e-mails não são persistidos nem enviados.
+                        </p>
+                    </div>
                 </div>
-            </div>
-
-            <!-- Nossa Missão -->
-            <div>
-                <h3>NOSSA MISSÃO</h3>
-                <p>Proporcionar ambientes de trabalho, lazer e convivência mais confortáveis, organizados e produtivos.</p>
-            </div>
-
-            <!-- Call to Action -->
-            <div>
-                <a href="#produtos">
-                    <button type="button">
-                        <strong>CONHEÇA NOSSOS PRODUTOS</strong><br>
-                        <span>Explore nosso catálogo</span>
-                    </button>
+            </section>
+            <!-- 9. Contato: oito campos de formulário -->
+            <section aria-labelledby="contato-titulo" class="section-panel" id="contato">
+                <h2 id="contato-titulo">
+                    Entre em contato
+                </h2>
+                <p class="section-description">
+                    Estamos prontos para ajudar você! Dados de contato ilustrativos.
+                </p>
+                <div class="contact-layout">
+                    <div>
+                        <h3>
+                            Fale conosco
+                        </h3>
+                        <ul class="contact-list">
+                            <li>
+                                <i aria-hidden="true" class="bi bi-envelope">
+                                </i>
+                                <div>
+                                    <strong>
+                                        E-mail
+                                    </strong>
+                                    <p>
+                                        <a href="mailto:contato@novabreezemoveis.com.br">
+                                            contato@novabreezemoveis.com.br
+                                        </a>
+                                    </p>
+                                </div>
+                            </li>
+                            <li>
+                                <i aria-hidden="true" class="bi bi-telephone">
+                                </i>
+                                <div>
+                                    <strong>
+                                        Telefone
+                                    </strong>
+                                    <p>
+                                        <a href="tel:+5551999999999">
+                                            (51) 99999-9999
+                                        </a>
+                                    </p>
+                                </div>
+                            </li>
+                            <li>
+                                <i aria-hidden="true" class="bi bi-clock">
+                                </i>
+                                <div>
+                                    <strong>
+                                        Atendimento
+                                    </strong>
+                                    <p>
+                                        Segunda a sexta, 9h às 18h
+                                    </p>
+                                </div>
+                            </li>
+                            <li>
+                                <i aria-hidden="true" class="bi bi-geo-alt">
+                                </i>
+                                <div>
+                                    <strong>
+                                        Localização
+                                    </strong>
+                                    <p>
+                                        R. Cel. Genuíno, 358 – Centro Histórico, Porto Alegre – RS
+                                    </p>
+                                    <a class="btn btn-outline-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Coronel+Genuino+358+Porto+Alegre" rel="noopener noreferrer" target="_blank">
+                                        Ver no mapa
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>
+                            Envie uma mensagem
+                        </h3>
+                        <form class="contact-form" id="contact-form">
+                            <div>
+                                <label class="form-label" for="contato-nome">
+                                    Nome completo *
+                                </label>
+                                <input autocomplete="name" class="form-control" id="contato-nome" maxlength="80" minlength="3" name="nome" required="" type="text"/>
+                            </div>
+                            <div>
+                                <label class="form-label" for="contato-email">
+                                    E-mail *
+                                </label>
+                                <input autocomplete="email" class="form-control" id="contato-email" maxlength="120" name="email" required="" type="email"/>
+                            </div>
+                            <div>
+                                <label class="form-label" for="contato-telefone">
+                                    Telefone *
+                                </label>
+                                <input autocomplete="tel" class="form-control" id="contato-telefone" inputmode="tel" maxlength="15" name="telefone" pattern="(?:\([0-9]{2}\) ?|[0-9]{2} ?)[0-9]{4,5}-?[0-9]{4}" placeholder="(51) 99999-9999" required="" title="Informe DDD e número de 8 ou 9 dígitos" type="tel"/>
+                            </div>
+                            <div>
+                                <label class="form-label" for="contato-ambiente">
+                                    Ambiente do projeto *
+                                </label>
+                                <select class="form-select" id="contato-ambiente" name="ambiente" required="">
+                                    <option value="">
+                                        Selecione
+                                    </option>
+                                    <option value="outdoor">
+                                        Área externa / piscina
+                                    </option>
+                                    <option value="residencial">
+                                        Residencial interno
+                                    </option>
+                                    <option value="corporativo">
+                                        Corporativo / escritório
+                                    </option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label" for="contato-data">
+                                    Data desejada *
+                                </label>
+                                <div class="date-control">
+                                    <input class="form-control" id="contato-data" name="data" required="" type="date"/>
+                                    <button aria-controls="date-calendar" aria-expanded="false" aria-label="Abrir calendário" class="btn btn-outline-primary" id="date-toggle" type="button">
+                                        <i aria-hidden="true" class="bi bi-calendar3">
+                                        </i>
+                                    </button>
+                                </div>
+                                <div class="date-calendar" hidden="" id="date-calendar">
+                                    <div class="calendar-heading">
+                                        <button aria-label="Mês anterior" class="btn btn-outline-secondary" id="date-prev" type="button">
+                                            ‹
+                                        </button>
+                                        <strong aria-live="polite" id="calendar-month">
+                                        </strong>
+                                        <button aria-label="Próximo mês" class="btn btn-outline-secondary" id="date-next" type="button">
+                                            ›
+                                        </button>
+                                    </div>
+                                    <div class="calendar-grid" id="calendar-days">
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="form-label" for="contato-assunto">
+                                    Assunto *
+                                </label>
+                                <input class="form-control" id="contato-assunto" maxlength="100" minlength="3" name="assunto" required="" type="text"/>
+                            </div>
+                            <div>
+                                <label class="form-label" for="contato-mensagem">
+                                    Mensagem *
+                                </label>
+                                <textarea class="form-control" id="contato-mensagem" maxlength="1000" minlength="10" name="mensagem" required="" rows="5"></textarea>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" id="contato-catalogo" name="catalogo" type="checkbox" value="sim"/>
+                                <label class="form-check-label" for="contato-catalogo">
+                                    Quero receber o catálogo digital.
+                                </label>
+                            </div>
+                            <button class="btn btn-primary" type="submit">
+                                <i aria-hidden="true" class="bi bi-send">
+                                </i>
+                                Simular envio
+                            </button>
+                            <p class="form-note" id="contact-feedback" role="status">
+                                * Campos obrigatórios. Não há envio ao servidor.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="site-footer" id="rodape">
+            <a class="footer-brand" href="#inicio">
+                <img alt="NovaBreeze Móveis" decoding="async" height="323" loading="lazy" src="imagens/logos/logo-novabreeze-horizontal.webp" width="1000"/>
+            </a>
+            <nav aria-label="Links institucionais">
+                <a href="#inicio">
+                    Início
                 </a>
-            </div>
-        </section>
-
-        <hr>
-
-        <!-- =================================================================
-             6. MEUS FAVORITOS 
-             ================================================================= -->
-        <section id="favoritos">
-            <div>
-                <h2>Meus favoritos ♡</h2>
-                <p>Confira os produtos que você salvou.</p>
-            </div>
-
-            <div>
-                <p><strong>6 produtos salvos</strong></p>
-                <div>
-                    <label for="ordenar-favoritos">Ordenar por:</label>
-                    <select id="ordenar-favoritos" name="ordenar_fav">
-                        <option value="recentes">Mais recentes</option>
-                        <option value="menor-preco">Menor preço</option>
-                        <option value="maior-preco">Maior preço</option>
-                    </select>
-                </div>
-            </div>
-
-            <!-- Grade de 6 Produtos Salvos -->
-            <div>
-                <!-- Item 1 -->
-                <article>
-                    <figure class="foto-ilustrativa">
-                        <img src="imagens/Cadeira-1-9.png.webp" alt="Foto ilustrativa: Cadeira Ergonômica"><figcaption>Foto ilustrativa</figcaption>
-                    </figure>
-                    <div>
-                        <h3>Cadeira Ergonômica</h3>
-                        <span aria-label="Favoritado">♡</span>
-                    </div>
-                    <p>R$ 299,90</p>
-                    <button type="button">ADICIONAR AO CARRINHO</button>
-                    <p><a href="#remover-favorito-1">Remover dos favoritos</a></p>
-                </article>
-
-                <!-- Item 2 -->
-                <article>
-                    <figure class="foto-banco">
-                        <img class="foto-externa" src="https://images.pexels.com/photos/28668434/pexels-photo-28668434.jpeg?cs=srgb&amp;dl=pexels-leticiacurveloph-28668434.jpg&amp;fm=jpg" alt="Mesa de escritório em madeira (foto ilustrativa)" loading="lazy" decoding="async" data-photo-source="https://www.pexels.com/photo/cozy-minimalist-home-office-with-wooden-desk-28668434/">
-                        <span class="foto-banco-selo" aria-hidden="true">Foto ilustrativa</span>
-                    </figure>
-                    <div>
-                        <h3>Mesa de Escritório</h3>
-                        <span aria-label="Favoritado">♡</span>
-                    </div>
-                    <p>R$ 299,90</p>
-                    <button type="button">ADICIONAR AO CARRINHO</button>
-                    <p><a href="#remover-favorito-2">Remover dos favoritos</a></p>
-                </article>
-
-                <!-- Item 3 -->
-                <article>
-                    <figure class="foto-banco">
-                        <img class="foto-externa" src="https://images.pexels.com/photos/11784437/pexels-photo-11784437.jpeg?cs=srgb&amp;dl=pexels-oscar-sanchez197-11784437.jpg&amp;fm=jpg" alt="Luminária LED de mesa acesa (foto ilustrativa)" loading="lazy" decoding="async" data-photo-source="https://www.pexels.com/photo/office-space-with-laptop-on-the-desk-11784437/">
-                        <span class="foto-banco-selo" aria-hidden="true">Foto ilustrativa</span>
-                    </figure>
-                    <div>
-                        <h3>Luminária LED</h3>
-                        <span aria-label="Favoritado">♡</span>
-                    </div>
-                    <p>R$ 299,90</p>
-                    <button type="button">ADICIONAR AO CARRINHO</button>
-                    <p><a href="#remover-favorito-3">Remover dos favoritos</a></p>
-                </article>
-
-                <!-- Item 4 -->
-                <article>
-                    <figure class="foto-banco">
-                        <img class="foto-externa" src="https://images.pexels.com/photos/27495833/pexels-photo-27495833.jpeg?cs=srgb&amp;dl=pexels-lena-eggler-470435844-27495833.jpg&amp;fm=jpg" alt="Pufe estofado para apoio dos pés (foto ilustrativa)" loading="lazy" decoding="async" data-photo-source="https://www.pexels.com/photo/minimalist-boucle-seat-with-book-27495833/">
-                        <span class="foto-banco-selo" aria-hidden="true">Foto ilustrativa</span>
-                    </figure>
-                    <div>
-                        <h3>Apoio para Pés</h3>
-                        <span aria-label="Favoritado">♡</span>
-                    </div>
-                    <p>R$ 299,90</p>
-                    <button type="button">ADICIONAR AO CARRINHO</button>
-                    <p><a href="#remover-favorito-4">Remover dos favoritos</a></p>
-                </article>
-
-                <!-- Item 5 -->
-                <article>
-                    <figure class="foto-banco">
-                        <img class="foto-externa" src="https://images.pexels.com/photos/31726724/pexels-photo-31726724.jpeg?cs=srgb&amp;dl=pexels-alphaen-31726724.jpg&amp;fm=jpg" alt="Suporte elevado de madeira para monitor (foto ilustrativa)" loading="lazy" decoding="async" data-photo-source="https://www.pexels.com/photo/modern-workspace-with-keyboard-and-mouse-31726724/">
-                        <span class="foto-banco-selo" aria-hidden="true">Foto ilustrativa</span>
-                    </figure>
-                    <div>
-                        <h3>Suporte para Monitor</h3>
-                        <span aria-label="Favoritado">♡</span>
-                    </div>
-                    <p>R$ 299,90</p>
-                    <button type="button">ADICIONAR AO CARRINHO</button>
-                    <p><a href="#remover-favorito-5">Remover dos favoritos</a></p>
-                </article>
-
-                <!-- Item 6 -->
-                <article>
-                    <figure class="foto-banco">
-                        <img class="foto-externa" src="https://images.pexels.com/photos/28228014/pexels-photo-28228014.jpeg?cs=srgb&amp;dl=pexels-mintworkspace-28228014.jpg&amp;fm=jpg" alt="Teclado e mouse sobre mesa (foto ilustrativa)" loading="lazy" decoding="async" data-photo-source="https://www.pexels.com/photo/a-desk-with-a-keyboard-and-mouse-on-it-28228014/">
-                        <span class="foto-banco-selo" aria-hidden="true">Foto ilustrativa</span>
-                    </figure>
-                    <div>
-                        <h3>Kit Teclado e Mouse</h3>
-                        <span aria-label="Favoritado">♡</span>
-                    </div>
-                    <p>R$ 299,90</p>
-                    <button type="button">ADICIONAR AO CARRINHO</button>
-                    <p><a href="#remover-favorito-6">Remover dos favoritos</a></p>
-                </article>
-            </div>
-        </section>
-
-        <hr>
-
-        <!-- =================================================================
-             7. MEU CARRINHO 
-             ================================================================= -->
-        <section id="carrinho">
-            <h2>Meu carrinho</h2>
-
-            <!-- Lista de Produtos no Carrinho -->
-            <div>
-                <article>
-                    <figure class="foto-banco">
-                        <img class="foto-externa" src="https://images.pexels.com/photos/28668434/pexels-photo-28668434.jpeg?cs=srgb&amp;dl=pexels-leticiacurveloph-28668434.jpg&amp;fm=jpg" alt="Mesa de escritório em madeira (foto ilustrativa)" loading="lazy" decoding="async" data-photo-source="https://www.pexels.com/photo/cozy-minimalist-home-office-with-wooden-desk-28668434/">
-                        <span class="foto-banco-selo" aria-hidden="true">Foto ilustrativa</span>
-                    </figure>
-                    <div>
-                        <h3>Mesa de Escritório</h3>
-                        <p>R$ 299,90</p>
-                        <div>
-                            <span>Quantidade:</span>
-                            <button type="button" aria-label="Diminuir">-</button>
-                            <span>1</span>
-                            <button type="button" aria-label="Aumentar">+</button>
-                        </div>
-                    </div>
-                    <div>
-                        <button type="button" aria-label="Excluir Mesa de Escritório">🗑️</button>
-                    </div>
-                </article>
-
-                <article>
-                    <figure class="foto-banco">
-                        <img class="foto-externa" src="https://images.pexels.com/photos/11784437/pexels-photo-11784437.jpeg?cs=srgb&amp;dl=pexels-oscar-sanchez197-11784437.jpg&amp;fm=jpg" alt="Luminária LED de mesa acesa (foto ilustrativa)" loading="lazy" decoding="async" data-photo-source="https://www.pexels.com/photo/office-space-with-laptop-on-the-desk-11784437/">
-                        <span class="foto-banco-selo" aria-hidden="true">Foto ilustrativa</span>
-                    </figure>
-                    <div>
-                        <h3>Luminária LED</h3>
-                        <p>R$ 299,90</p>
-                        <div>
-                            <span>Quantidade:</span>
-                            <button type="button" aria-label="Diminuir">-</button>
-                            <span>1</span>
-                            <button type="button" aria-label="Aumentar">+</button>
-                        </div>
-                    </div>
-                    <div>
-                        <button type="button" aria-label="Excluir Luminária LED">🗑️</button>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Resumo do Pedido -->
-            <aside aria-label="Resumo do pedido">
-                <h3>Resumo do pedido</h3>
-                <div>
-                    <p><span>Subtotal</span> <strong>R$ 599,80</strong></p>
-                    <p><span>Frete</span> <strong>A calcular</strong></p>
-                </div>
-                <hr>
-                <div>
-                    <p><strong>Total</strong></p>
-                    <p><strong>R$ 599,80</strong></p>
-                </div>
-                <button type="button">FINALIZAR COMPRA</button>
-            </aside>
-        </section>
-
-        <hr>
-
-        <!-- =================================================================
-             8. LOGIN E PERFIL DO CLIENTE
-             ================================================================= -->
-        <section id="login" class="login-section">
-            <div class="section-intro">
-                <span class="eyebrow">ÁREA DO CLIENTE</span>
-                <h2>Entre na sua conta</h2>
-                <p>Acesse seus pedidos, favoritos e acompanhe suas compras.</p>
-            </div>
-            <div class="login-layout">
-                <div class="login-benefits">
-                    <i class="bi bi-person-check"></i>
-                    <h3>Sua experiência, do seu jeito.</h3>
-                    <p>Crie seu perfil NovaBreeze para ter uma experiência de compra mais prática.</p>
-                    <ul>
-                        <li><i class="bi bi-check-circle-fill"></i> Acompanhe seus pedidos</li>
-                        <li><i class="bi bi-check-circle-fill"></i> Salve seus produtos favoritos</li>
-                        <li><i class="bi bi-check-circle-fill"></i> Tenha seus dados à mão</li>
-                    </ul>
-                </div>
-                <div class="login-card">
-                    <div class="login-tabs" role="tablist" aria-label="Acesso à conta">
-                        <button type="button" class="login-tab active" data-login-tab="signin">Entrar</button>
-                        <button type="button" class="login-tab" data-login-tab="signup">Criar conta</button>
-                    </div>
-                    <form id="signin-form" class="account-form">
-                        <label for="signin-email">E-mail</label>
-                        <input id="signin-email" type="email" placeholder="seuemail@exemplo.com" required>
-                        <label for="signin-password">Senha</label>
-                        <input id="signin-password" type="password" placeholder="Digite sua senha" required minlength="6">
-                        <button class="btn btn-primary w-100" type="submit"><i class="bi bi-box-arrow-in-right"></i> Entrar na conta</button>
-                        <p class="account-feedback" aria-live="polite"></p>
-                    </form>
-                    <form id="signup-form" class="account-form" hidden>
-                        <label for="signup-name">Nome completo</label>
-                        <input id="signup-name" type="text" placeholder="Seu nome" required>
-                        <label for="signup-email">E-mail</label>
-                        <input id="signup-email" type="email" placeholder="seuemail@exemplo.com" required>
-                        <label for="signup-password">Crie uma senha</label>
-                        <input id="signup-password" type="password" placeholder="Mínimo de 6 caracteres" minlength="6" required>
-                        <button class="btn btn-primary w-100" type="submit"><i class="bi bi-person-plus"></i> Criar minha conta</button>
-                        <p class="account-feedback" aria-live="polite"></p>
-                    </form>
-                    <div id="profile-panel" class="profile-panel" hidden>
-                        <i class="bi bi-person-circle"></i>
-                        <h3>Olá, <span id="profile-name">Cliente</span>!</h3>
-                        <p>Você está visualizando seu perfil de demonstração.</p>
-                        <a href="#carrinho"><i class="bi bi-bag"></i> Meu carrinho</a>
-                        <a href="#favoritos"><i class="bi bi-heart"></i> Meus favoritos</a>
-                        <button id="logout-button" type="button" class="btn btn-outline-secondary">Sair da conta</button>
-                    </div>
-                    <small class="form-note">Versão demonstrativa: autenticação real exige backend, banco de dados e armazenamento seguro de senhas.</small>
-                </div>
-            </div>
-        </section>
-
-        <hr>
-
-        <!-- =================================================================
-             9. ENTRE EM CONTATO (Com endereço atualizado + Mapa Embutido)
-             ================================================================= -->
-        <section id="contato">
-            <div>
-                <h2>Entre em contato</h2>
-                <p>Estamos prontos para ajudar você!</p>
-            </div>
-
-            <div>
-                <!-- Coluna Esquerda: Fale conosco / Canais de atendimento + Mapa -->
-                <div>
-                    <h3>Fale conosco</h3>
-                    <ul>
-                        <li>
-                            <span>✉️</span>
-                            <strong>E-mail</strong>
-                            <p><a href="mailto:contato@NOVABREEZEmoveis.com.br">contato@NOVABREEZEmoveis.com.br</a></p>
-                        </li>
-                        <li>
-                            <span>📞</span>
-                            <strong>Telefone</strong>
-                            <p><a href="tel:+5551999999999">(51) 99999-9999</a></p>
-                        </li>
-                        <li>
-                            <span>🕒</span>
-                            <strong>Atendimento</strong>
-                            <p>Segunda a sexta, 9h às 18h</p>
-                        </li>
-                        <li>
-                            <span>📍</span>
-                            <strong>Localização</strong>
-                            <p>R. Cel. Genuíno, 358 - Centro Histórico, Porto Alegre - RS, 90010-350</p>
-                        </li>
-                    </ul>
-
-                    <!-- Mapa Interativo em HTML Puro -->
-                    <div>
-                        <h4>Nossa Localização no Mapa</h4>
-                        <iframe 
-                            title="Mapa de localização da NOVABREEZE Móveis na Rua Coronel Genuíno, 358"
-                            src="https://maps.google.com/maps?q=R.+Cel.+Genu%C3%ADno,+358+-+Centro+Hist%C3%B3rico,+Porto+Alegre+-+RS,+90010-350&t=&z=16&ie=UTF8&iwloc=&output=embed" 
-                            width="100%" 
-                            height="300" 
-                            frameborder="0" 
-                            allowfullscreen="" 
-                            loading="lazy" 
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
-                    </div>
-                </div>
-
-                <!-- Coluna Direita: Envie uma mensagem (Formulário com 8 elementos) -->
-                <div>
-                    <h3>Envie uma mensagem</h3>
-                    <form action="#contato" method="post">
-                        <!-- 1. Nome completo -->
-                        <div>
-                            <label for="contato-nome">Nome completo</label><br>
-                            <input type="text" id="contato-nome" name="nome" placeholder="Digite seu nome completo" required>
-                        </div>
-
-                        <!-- 2. E-mail -->
-                        <div>
-                            <label for="contato-email">E-mail</label><br>
-                            <input type="email" id="contato-email" name="email" placeholder="seuemail@exemplo.com" required>
-                        </div>
-
-                        <!-- 3. Telefone -->
-                        <div>
-                            <label for="contato-telefone">Telefone</label><br>
-                            <input type="tel" id="contato-telefone" name="telefone" placeholder="(51) 99999-9999" required>
-                        </div>
-
-                        <!-- 4. Tipo de Projeto -->
-                        <div>
-                            <label for="contato-ambiente">Ambiente do Projeto</label><br>
-                            <select id="contato-ambiente" name="ambiente">
-                                <option value="outdoor">Área Externa / Piscina / Condomínio</option>
-                                <option value="residencial">Residencial Interno</option>
-                                <option value="corporativo">Corporativo / Escritório</option>
-                            </select>
-                        </div>
-
-                        <!-- 5. Data prevista -->
-                        <div>
-                            <label for="contato-data">Data desejada para atendimento / entrega</label><br>
-                            <input type="date" id="contato-data" name="data">
-                        </div>
-
-                        <!-- 6. Assunto -->
-                        <div>
-                            <label for="contato-assunto">Assunto</label><br>
-                            <input type="text" id="contato-assunto" name="assunto" placeholder="Assunto da mensagem" required>
-                        </div>
-
-                        <!-- 7. Mensagem -->
-                        <div>
-                            <label for="contato-mensagem">Mensagem</label><br>
-                            <textarea id="contato-mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem..." required></textarea>
-                        </div>
-
-                        <!-- 8. Checkbox de Catálogo -->
-                        <div>
-                            <input type="checkbox" id="contato-catalogo" name="catalogo" value="sim">
-                            <label for="contato-catalogo">Quero receber o catálogo digital NOVABREEZE Móveis por e-mail.</label>
-                        </div>
-
-                        <div>
-                            <button type="submit">ENVIAR MENSAGEM</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </section>
-        
-    </main>
-
-    <hr>
-
-    <!-- =================================================================
-         RODAPÉ 
-         ================================================================= -->
-    <footer id="rodape">
-        <div>
-            <a class="footer-brand" href="#inicio"><img src="imagens/logo-novabreeze-horizontal.webp" alt="NovaBreeze Móveis" class="footer-logo"></a>
-            <p>
-                <a href="#inicio">NOVABREEZE MÓVEIS</a> |
-                <a href="#sobre">Institucional</a> |
-                <a href="#contato">Contato</a>
-            </p>
-            <nav class="footer-social d-flex flex-wrap justify-content-center align-items-center gap-2 my-3" aria-label="Redes sociais">
-                <a class="btn btn-outline-light rounded-circle d-inline-flex align-items-center justify-content-center" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram em nova aba" title="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
-                <a class="btn btn-outline-light rounded-circle d-inline-flex align-items-center justify-content-center" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Facebook em nova aba" title="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
-                <a class="btn btn-outline-light rounded-circle d-inline-flex align-items-center justify-content-center" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir YouTube em nova aba" title="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
-                <a class="btn btn-outline-light rounded-circle d-inline-flex align-items-center justify-content-center" href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir X em nova aba" title="X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+                ·
+                <a href="#sobre">
+                    Institucional
+                </a>
+                ·
+                <a href="#contato">
+                    Contato
+                </a>
             </nav>
-            <p><small>&copy; 2026 NOVABREEZE Móveis. Porto Alegre - RS. Todos os direitos reservados.</small></p>
+            <nav aria-label="Redes sociais" class="footer-social d-flex flex-wrap justify-content-center align-items-center gap-2 my-3">
+                <a aria-label="Instagram" class="btn btn-outline-light rounded-circle d-inline-flex align-items-center justify-content-center" href="https://www.instagram.com/" rel="noopener noreferrer" target="_blank">
+                    <i aria-hidden="true" class="bi bi-instagram">
+                    </i>
+                </a>
+                <a aria-label="Facebook" class="btn btn-outline-light rounded-circle d-inline-flex align-items-center justify-content-center" href="https://www.facebook.com/" rel="noopener noreferrer" target="_blank">
+                    <i aria-hidden="true" class="bi bi-facebook">
+                    </i>
+                </a>
+                <a aria-label="YouTube" class="btn btn-outline-light rounded-circle d-inline-flex align-items-center justify-content-center" href="https://www.youtube.com/" rel="noopener noreferrer" target="_blank">
+                    <i aria-hidden="true" class="bi bi-youtube">
+                    </i>
+                </a>
+                <a aria-label="X" class="btn btn-outline-light rounded-circle d-inline-flex align-items-center justify-content-center" href="https://x.com/" rel="noopener noreferrer" target="_blank">
+                    <span aria-hidden="true">
+                        𝕏
+                    </span>
+                </a>
+            </nav>
+            <p>
+                © 2026 NovaBreeze Móveis · Porto Alegre – RS
+            </p>
+            <small>
+                Protótipo acadêmico. Redes sociais direcionam às páginas iniciais.
+            </small>
+        </footer>
+        <!-- Modal de detalhes individual e avaliações -->
+        <div aria-hidden="true" aria-labelledby="detail-title" class="modal fade" id="detalhe-produto" tabindex="-1">
+            <div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-sm-down">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title" id="detail-title">
+                            Detalhes do produto
+                        </h2>
+                        <button aria-label="Fechar" class="btn-close" data-bs-dismiss="modal" type="button">
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="detail-layout">
+                            <figure class="detail-photo" id="detail-photo">
+                            </figure>
+                            <div>
+                                <p class="price" id="detail-price">
+                                </p>
+                                <p id="detail-description">
+                                </p>
+                                <p id="detail-material">
+                                </p>
+                                <label for="detail-quantity">
+                                    Quantidade
+                                </label>
+                                <div class="quantity-control">
+                                    <button aria-label="Diminuir quantidade" class="btn btn-outline-primary" id="detail-minus" type="button">
+                                        −
+                                    </button>
+                                    <input class="form-control" id="detail-quantity" max="20" min="1" required="" type="number" value="1"/>
+                                    <button aria-label="Aumentar quantidade" class="btn btn-outline-primary" id="detail-plus" type="button">
+                                        +
+                                    </button>
+                                </div>
+                                <div class="d-grid gap-2 mt-3">
+                                    <button class="btn btn-primary" id="detail-add" type="button">
+                                        <i aria-hidden="true" class="bi bi-bag-plus">
+                                        </i>
+                                        Adicionar ao carrinho
+                                    </button>
+                                    <button aria-pressed="false" class="btn btn-outline-primary" id="detail-favorite" type="button">
+                                        <i aria-hidden="true" class="bi bi-heart">
+                                        </i>
+                                        Favoritar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <h3 class="mt-4">
+                            Especificações e informações
+                        </h3>
+                        <div class="accordion" id="product-accordion">
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button aria-controls="faq-materiais" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#faq-materiais" data-bs-toggle="collapse" type="button">
+                                        Materiais e características
+                                    </button>
+                                </h3>
+                                <div class="accordion-collapse collapse" data-bs-parent="#product-accordion" id="faq-materiais">
+                                    <div class="accordion-body">
+                                        Os materiais informados são ilustrativos e variam conforme o produto selecionado.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button aria-controls="faq-entrega" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#faq-entrega" data-bs-toggle="collapse" type="button">
+                                        Entrega e montagem
+                                    </button>
+                                </h3>
+                                <div class="accordion-collapse collapse" data-bs-parent="#product-accordion" id="faq-entrega">
+                                    <div class="accordion-body">
+                                        Frete e prazos são simulados neste protótipo acadêmico.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button aria-controls="faq-garantia" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#faq-garantia" data-bs-toggle="collapse" type="button">
+                                        Garantia e cuidados
+                                    </button>
+                                </h3>
+                                <div class="accordion-collapse collapse" data-bs-parent="#product-accordion" id="faq-garantia">
+                                    <div class="accordion-body">
+                                        Consulte as condições comerciais antes de uma compra real. Evite produtos abrasivos na limpeza.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <section aria-labelledby="review-title" class="reviews" id="avaliacoes">
+                            <h3 id="review-title">
+                                Avaliações do produto
+                            </h3>
+                            <p id="rating-summary" role="status">
+                            </p>
+                            <div class="review-list" id="review-list">
+                            </div>
+                            <form class="stack-form" id="review-form">
+                                <h4>
+                                    Deixe sua avaliação
+                                </h4>
+                                <p class="form-note">
+                                    Comentários locais de demonstração, sem verificação real de compra.
+                                </p>
+                                <label for="review-name">
+                                    Nome de demonstração
+                                </label>
+                                <input class="form-control" id="review-name" maxlength="60" minlength="2" required="" type="text"/>
+                                <label for="review-rating">
+                                    Nota
+                                </label>
+                                <select class="form-select" id="review-rating" required="">
+                                    <option value="5">
+                                        ★★★★★ – 5/5
+                                    </option>
+                                    <option value="4">
+                                        ★★★★☆ – 4/5
+                                    </option>
+                                    <option value="3">
+                                        ★★★☆☆ – 3/5
+                                    </option>
+                                    <option value="2">
+                                        ★★☆☆☆ – 2/5
+                                    </option>
+                                    <option value="1">
+                                        ★☆☆☆☆ – 1/5
+                                    </option>
+                                </select>
+                                <label for="review-comment">
+                                    Comentário
+                                </label>
+                                <textarea class="form-control" id="review-comment" maxlength="500" minlength="3" required="" rows="3"></textarea>
+                                <button class="btn btn-primary" type="submit">
+                                    <i aria-hidden="true" class="bi bi-send">
+                                    </i>
+                                    Enviar avaliação
+                                </button>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+            </div>
         </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="app.js"></script>
-</body>
+        <!-- Lightbox Bootstrap Modal -->
+        <div aria-hidden="true" aria-labelledby="gallery-title" class="modal fade" id="gallery-modal" tabindex="-1">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title" id="gallery-title">
+                            Galeria
+                        </h2>
+                        <button aria-label="Fechar" class="btn-close" data-bs-dismiss="modal" type="button">
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <figure id="gallery-preview">
+                        </figure>
+                        <div class="gallery-controls">
+                            <button class="btn btn-outline-primary" id="gallery-prev" type="button">
+                                ← Anterior
+                            </button>
+                            <span id="gallery-position" role="status">
+                            </span>
+                            <button class="btn btn-outline-primary" id="gallery-next" type="button">
+                                Próxima →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="toast-container position-fixed bottom-0 end-0 p-3">
+            <div aria-atomic="true" aria-live="polite" class="toast" id="site-toast" role="status">
+                <div class="toast-header">
+                    <strong class="me-auto">
+                        NovaBreeze
+                    </strong>
+                    <button aria-label="Fechar notificação" class="btn-close" data-bs-dismiss="toast" type="button">
+                    </button>
+                </div>
+                <div class="toast-body" id="toast-message">
+                </div>
+            </div>
+        </div>
+        <noscript>
+            <p class="noscript-note">
+                Ative o JavaScript para usar os filtros, carrinho, galeria e demais interações.
+            </p>
+        </noscript>
+    </body>
 </html>
