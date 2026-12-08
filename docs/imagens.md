@@ -1,11 +1,4 @@
-# Fotografias e identidade visual
-
-Logos fornecidos pelo autor do projeto. Os arquivos locais de móveis e ambientes vieram do repositório original; suas fontes e licenças não foram fornecidas, portanto o uso comercial não está verificado. Todas as fotos de produtos são ilustrativas, não fotografias certificadas do estoque.
-
-As imagens externas foram preservadas da V3, com URL de tamanho limitado a 900 px e lazy loading. O download e a verificação online não foram possíveis por restrição de rede. A página apresenta alternativa textual e, quando possível, link para a fonte. Não foram usadas imagens aleatórias para representar itens indisponíveis.
-
-## Fontes Pexels da V3
-
+Fontes Pexels
 
 Licença: https://www.pexels.com/license/ (uso ilustrativo; não representa fotografias do estoque da loja).
 

@@ -1,7 +1,6 @@
-/* NovaBreeze V4 — estilos próprios, mobile first.
-   1. Base  2. Cabeçalho  3. Conteúdo e catálogo  4. Áreas do cliente
-   5. Componentes  6. Breakpoints e acessibilidade. */
+
 /* 1. Base e identidade visual */
+
 :root {
     --olive: #626e46;
     --olive-dark: #3e4a30;
@@ -134,7 +133,9 @@ p {
     padding: 1rem;
     background: var(--white);
 }
+_____________________________________________________________________
 /* 2. Cabeçalho e menu */
+
 .site-header {
     background: var(--white);
     border-bottom: 1px solid var(--line);
@@ -213,7 +214,10 @@ p {
     border-radius: 1rem;
     padding: .1rem .4rem;
 }
+
+_____________________________________________________________________
 /* 3. Estrutura, banner, categorias, catálogo e galeria */
+
 .site-main {
     max-width: 1280px;
     margin: 0 auto;
@@ -492,7 +496,9 @@ p {
 .photo-fallback small {
     font-size: .8rem;
 }
+_____________________________________________________________________
 /* 4. Sobre, favoritos, carrinho, login e contato */
+
 .about-layout, .cart-layout, .login-layout, .contact-layout, .detail-layout {
     display: flex;
     flex-direction: column;
@@ -711,7 +717,9 @@ p {
 .site-footer p {
     margin-bottom: .25rem;
 }
+_____________________________________________________________________
 /* 5. Modal, accordion, lightbox e notificações */
+
 .modal-content {
     background: var(--white);
 }
@@ -787,7 +795,9 @@ p {
     margin: 1rem;
     text-align: center;
 }
-/* 6. Mobile first: amplia o layout à medida que há espaço */
+_____________________________________________________________________
+/* 6. Mobile first*/
+
 @media (min-width: 540px) {
     .site-main {
         padding: 1.5rem 1rem 2.5rem;

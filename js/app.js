@@ -1,5 +1,5 @@
-/* NovaBreeze V4 — interações do protótipo, sem backend.
- * Dados comerciais e avaliações são ilustrativos. Não persistimos senhas. */
+/* interações sem backend. */
+
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -10,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     const STORAGE = 'novabreeze-v4-';
 
-    // Persistência de dados não sensíveis; o site continua funcionando sem armazenamento.
     function load(key, fallback) {
         try {
             const raw = localStorage.getItem(STORAGE + key);
@@ -24,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             localStorage.setItem(STORAGE + key, JSON.stringify(value));
         } catch {
-            // Navegação privada ou armazenamento indisponível: mantém o estado em memória.
+            
         }
     }
 
@@ -48,8 +47,9 @@ document.addEventListener('DOMContentLoaded', () => {
         node.setAttribute('aria-label', label);
         return node;
     }
+_____________________________________________________________________
+    // 1. Catálogo:
 
-    // 1. Catálogo: dados obtidos das fichas HTML, fonte única para detalhes e carrinho.
     const grid = $('#catalog-grid');
     const cards = $$('.product-card', grid);
     const products = new Map(cards.map((card, index) => {
@@ -81,8 +81,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let activeProduct = null;
     let profile = null;
     let search = '';
-
+___________________________________________________________________________________________
     // 2. Componentes Bootstrap: Collapse, Carousel, Modal, Toast, Tab e Accordion.
+
     const nav = $('#menu-principal');
     const navCollapse = bootstrap.Collapse.getOrCreateInstance(nav, { toggle: false });
     $$('a', nav).forEach(link => link.addEventListener('click', () => {
@@ -104,8 +105,9 @@ document.addEventListener('DOMContentLoaded', () => {
         $('#toast-message').textContent = message;
         toast.show();
     }
+________________________________________________________________________________
+    // 3. Imagens
 
-    // 3. Imagens: tratamento de erro sem alterar a identificação do produto.
     function fallbackPhoto(img) {
         if (!img.isConnected) return;
         const placeholder = element('span', 'photo-fallback');
@@ -132,8 +134,9 @@ document.addEventListener('DOMContentLoaded', () => {
         delete img.dataset.watched;
         return img;
     }
+_____________________________________________________________________
+    // 4. Busca, filtros, slider e ordenação
 
-    // 4. Busca, filtros, slider e ordenação (combinação AND entre grupos).
     const filters = $('#filter-form');
     const range = $('#faixa-preco');
     const sort = $('#ordenar-catalogo');
@@ -171,7 +174,6 @@ document.addEventListener('DOMContentLoaded', () => {
         search = '';
         $('#input-busca').value = '';
         sort.value = 'relevancia';
-        // O reset nativo é aplicado após o evento.
         requestAnimationFrame(applyFilters);
     });
     $('#search-form').addEventListener('submit', event => {
@@ -191,8 +193,9 @@ document.addEventListener('DOMContentLoaded', () => {
         $('#input-busca').value = '';
         applyFilters();
     }));
+______________________________________________________________________________________________________
+    // 5. Favoritos e carrinho
 
-    // 5. Favoritos e carrinho persistentes; valores em centavos para evitar erros de arredondamento.
     function updateFavoriteButtons() {
         $$('[data-favorite]').forEach(btn => {
             const selected = favorites.includes(btn.dataset.favorite);
@@ -291,8 +294,9 @@ document.addEventListener('DOMContentLoaded', () => {
         renderCart();
         notify('Compra simulada com sucesso! Nenhuma cobrança ou pedido real.');
     });
-
+______________________________________________________________________________
     // 6. Detalhes individuais e avaliações com média calculada.
+
     function reviewData(id) {
         const list = Array.isArray(reviews[id]) ? reviews[id] : [];
         return list.filter(item => item && typeof item.name === 'string' && typeof item.comment === 'string' && Number.isInteger(item.rating) && item.rating >= 1 && item.rating <= 5);
@@ -354,8 +358,9 @@ document.addEventListener('DOMContentLoaded', () => {
         event.target.reset();
         notify('Avaliação demonstrativa adicionada.');
     });
+________________________________________________________________________________
+    // Delegação de eventos
 
-    // Delegação de eventos: também atende cartões criados dinamicamente.
     document.addEventListener('click', event => {
         const target = event.target.closest('button');
         if (!target) return;
@@ -367,8 +372,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (d.cartPlus) changeCart(d.cartPlus, 1);
         if (d.cartRemove) changeCart(d.cartRemove, 0);
     });
-
+___________________________________________________________________________
     // 7. Galeria / lightbox: navegação circular, setas e teclado.
+
     const galleryButtons = $$('[data-gallery]');
     const gallery = galleryButtons.map(btn => ({ photo: $('img', btn).cloneNode(true), title: $('figcaption', btn.parentElement).textContent.trim() }));
     let galleryIndex = 0;
@@ -396,8 +402,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (event.key === 'ArrowLeft') moveGallery(-1);
         if (event.key === 'ArrowRight') moveGallery(1);
     });
-
+_____________________________________________________________________________________________
     // 8. Perfil de demonstração: abas Bootstrap; nenhum dado de login é armazenado.
+
     function enterProfile(name) {
         profile = name;
         $('#profile-name').textContent = name;
@@ -428,8 +435,9 @@ document.addEventListener('DOMContentLoaded', () => {
         $('#signin-tab').focus();
         notify('Você saiu do perfil demonstrativo.');
     });
-
+___________________________________________________________________________________________
     // 9. Date picker próprio: calendário opcional com input date nativo como alternativa.
+
     const dateInput = $('#contato-data');
     const calendar = $('#date-calendar');
     const dateToggle = $('#date-toggle');
@@ -473,8 +481,9 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#date-next').addEventListener('click', () => { month = new Date(month.getFullYear(), month.getMonth() + 1, 1); renderCalendar(); });
     calendar.addEventListener('keydown', event => { if (event.key === 'Escape') { setCalendar(false); dateToggle.focus(); } });
     dateInput.addEventListener('change', () => { if (!calendar.hidden) renderCalendar(); });
+___________________________________________________________________________________________________
+    // 10. Validação de formulário
 
-    // 10. Validação de formulário: HTML5 + feedback de campos e simulação de envio.
     const contact = $('#contact-form');
     const trimmedFields = ['#contato-nome', '#contato-assunto', '#contato-mensagem'];
     function validateText(input) {
