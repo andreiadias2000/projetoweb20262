@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
         node.setAttribute('aria-label', label);
         return node;
     }
-_____________________________________________________________________
+
     // 1. Catálogo:
 
     const grid = $('#catalog-grid');
@@ -81,7 +81,7 @@ _____________________________________________________________________
     let activeProduct = null;
     let profile = null;
     let search = '';
-___________________________________________________________________________________________
+
     // 2. Componentes Bootstrap: Collapse, Carousel, Modal, Toast, Tab e Accordion.
 
     const nav = $('#menu-principal');
@@ -105,7 +105,7 @@ ________________________________________________________________________________
         $('#toast-message').textContent = message;
         toast.show();
     }
-________________________________________________________________________________
+
     // 3. Imagens
 
     function fallbackPhoto(img) {
@@ -134,7 +134,7 @@ ________________________________________________________________________________
         delete img.dataset.watched;
         return img;
     }
-_____________________________________________________________________
+
     // 4. Busca, filtros, slider e ordenação
 
     const filters = $('#filter-form');
@@ -193,7 +193,7 @@ _____________________________________________________________________
         $('#input-busca').value = '';
         applyFilters();
     }));
-______________________________________________________________________________________________________
+
     // 5. Favoritos e carrinho
 
     function updateFavoriteButtons() {
@@ -294,7 +294,7 @@ ________________________________________________________________________________
         renderCart();
         notify('Compra simulada com sucesso! Nenhuma cobrança ou pedido real.');
     });
-______________________________________________________________________________
+
     // 6. Detalhes individuais e avaliações com média calculada.
 
     function reviewData(id) {
@@ -358,7 +358,7 @@ ______________________________________________________________________________
         event.target.reset();
         notify('Avaliação demonstrativa adicionada.');
     });
-________________________________________________________________________________
+
     // Delegação de eventos
 
     document.addEventListener('click', event => {
@@ -372,7 +372,7 @@ ________________________________________________________________________________
         if (d.cartPlus) changeCart(d.cartPlus, 1);
         if (d.cartRemove) changeCart(d.cartRemove, 0);
     });
-___________________________________________________________________________
+
     // 7. Galeria / lightbox: navegação circular, setas e teclado.
 
     const galleryButtons = $$('[data-gallery]');
@@ -402,7 +402,7 @@ ___________________________________________________________________________
         if (event.key === 'ArrowLeft') moveGallery(-1);
         if (event.key === 'ArrowRight') moveGallery(1);
     });
-_____________________________________________________________________________________________
+
     // 8. Perfil de demonstração: abas Bootstrap; nenhum dado de login é armazenado.
 
     function enterProfile(name) {
@@ -435,7 +435,7 @@ ________________________________________________________________________________
         $('#signin-tab').focus();
         notify('Você saiu do perfil demonstrativo.');
     });
-___________________________________________________________________________________________
+
     // 9. Date picker próprio: calendário opcional com input date nativo como alternativa.
 
     const dateInput = $('#contato-data');
@@ -481,7 +481,7 @@ ________________________________________________________________________________
     $('#date-next').addEventListener('click', () => { month = new Date(month.getFullYear(), month.getMonth() + 1, 1); renderCalendar(); });
     calendar.addEventListener('keydown', event => { if (event.key === 'Escape') { setCalendar(false); dateToggle.focus(); } });
     dateInput.addEventListener('change', () => { if (!calendar.hidden) renderCalendar(); });
-___________________________________________________________________________________________________
+
     // 10. Validação de formulário
 
     const contact = $('#contact-form');
